@@ -7,40 +7,36 @@
 
 ---
 
-## 📄 Document original – Voir le PDF
+## 📄 Visionneuse PDF intégrée
 
-> Cliquez sur le bouton ci-dessous pour ouvrir et scroller le PDF directement dans votre navigateur :
+> GitHub ne supporte pas les iframes dans les README. Le fichier **`preview.html`** à la racine du projet est une visionneuse PDF complète — clonez le repo et ouvrez-le localement, ou utilisez le lien GitHub Pages ci-dessous.
 
-[![Voir le PDF](https://img.shields.io/badge/📄%20Ouvrir%20le%20PDF-Correction%20TD1%20Algorithmique-1e3a5f?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://raw.githubusercontent.com/Ayoub-glitsh/Correction-TD1-Algorithmique/main/Correction_TD1_Algorithmique_Ayoub_Aguezar_2026-2027.pdf)
+### ▶️ Ouvrir la visionneuse
 
-[![Voir avec Google Docs Viewer](https://img.shields.io/badge/🌐%20Visionner%20en%20ligne-Google%20Docs%20Viewer-d4a017?style=for-the-badge&logo=googledrive&logoColor=white)](https://docs.google.com/viewer?url=https://raw.githubusercontent.com/Ayoub-glitsh/Correction-TD1-Algorithmique/main/Correction_TD1_Algorithmique_Ayoub_Aguezar_2026-2027.pdf)
+```bash
+# Cloner puis lancer un serveur local
+git clone https://github.com/Ayoub-glitsh/Correction-TD1-Algorithmique.git
+cd Correction-TD1-Algorithmique
+python3 -m http.server 8080
+# Ouvrir → http://localhost:8080/preview.html
+```
 
-<details>
-<summary>📖 <strong>Aperçu du document (cliquez pour afficher)</strong></summary>
+**Ou directement en ligne (GitHub Pages) :**
 
-<br/>
+[![Visionneuse PDF](https://img.shields.io/badge/📄%20Visionneuse%20PDF%20scrollable-Ouvrir%20preview.html-1e3a5f?style=for-the-badge)](https://ayoub-glitsh.github.io/Correction-TD1-Algorithmique/preview.html)
 
-| Page | Contenu |
-|------|---------|
-| 1 | Page de garde – Université Moulay Ismail, IAG S5 |
-| 2 | Exercice 1 – Identificateurs valides |
-| 3 | Exercice 2 – Variables et types |
-| 4 | Exercices 3, 4 – Traçage A/B/C/D, instruction Ecrire |
-| 5 | Exercice 5 – Expressions arithmétiques et logiques |
-| 6 | Exercice 6 – Exécution d'algorithme |
-| 7 | Exercice 7 – Affichage |
-| 8–9 | Exercice 8 – Message de bienvenue (manuscrit) |
-| 10–11 | Exercice 9 – Salutation prénom (manuscrit) |
-| 12–13 | Exercice 10 – Opérations a, b (manuscrit) |
-| 14–15 | Exercice 11 – Permutation (manuscrit) |
-| 16–17 | Exercice 12 – Périmètre cercle (manuscrit) |
-| 18–19 | Exercice 13 – Chiffres d'un nombre (manuscrit) |
-| 20–21 | Exercice 14 – Conversion secondes (manuscrit) |
-| 22–23 | Exercices 15–16 – Électricité, traçage i/s/p |
+[![Documentation](https://img.shields.io/badge/📚%20Documentation%20complète-16%20exercices-d4a017?style=for-the-badge)](https://ayoub-glitsh.github.io/Correction-TD1-Algorithmique/site/)
 
-> 💡 **Astuce :** Le bouton **"Visionner en ligne"** ouvre le PDF dans Google Docs Viewer, ce qui permet de le lire, scroller et zoomer directement dans le navigateur sans téléchargement.
+### Fonctionnalités de la visionneuse (`preview.html`)
 
-</details>
+| Fonctionnalité | Détail |
+|----------------|--------|
+| 📜 Scroll vertical | Toutes les 23 pages rendues et scrollables |
+| 🔍 Zoom + / − | Boutons de zoom avec re-rendu |
+| ↔ Fit width | Adapte automatiquement à la largeur |
+| 📊 Barre de progression | Indique l'avancement dans le document |
+| ⬇ Téléchargement | Bouton de téléchargement direct |
+| 🌙 Thème sombre | Interface dark complète |
 
 ---
 
