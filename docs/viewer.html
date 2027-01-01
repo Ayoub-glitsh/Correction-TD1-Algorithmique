@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Correction TD1 Algorithmique – PDF Viewer</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e6edf3;height:100vh;display:flex;flex-direction:column}
+
+    header{background:#161b22;border-bottom:1px solid #30363d;padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;flex-shrink:0}
+    .brand h1{font-size:.95rem;font-weight:700;color:#f0f6fc}
+    .brand p{font-size:.7rem;color:#8b949e;margin-top:2px}
+    .actions{display:flex;gap:.5rem;flex-wrap:wrap}
+    .btn{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .8rem;border-radius:6px;font-size:.75rem;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:opacity .15s}
+    .btn:hover{opacity:.8}
+    .btn-green{background:#238636;border-color:#2ea043;color:#fff}
+    .btn-dark{background:#21262d;border-color:#30363d;color:#c9d1d9}
+    .btn-blue{background:#1f6feb;border-color:#1f6feb;color:#fff}
+
+    .toolbar{background:#161b22;border-bottom:1px solid #30363d;padding:.4rem 1.5rem;display:flex;align-items:center;gap:.75rem;flex-shrink:0;flex-wrap:wrap}
+    .toolbar button{background:#21262d;border:1px solid #30363d;color:#c9d1d9;padding:.25rem .65rem;border-radius:5px;font-size:.75rem;cursor:pointer;transition:background .15s}
+    .toolbar button:hover{background:#30363d}
+    #zoom-display{font-size:.75rem;color:#8b949e;min-width:50px}
+    #page-info{font-size:.75rem;color:#8b949e;margin-left:auto}
+
+    #progress{height:2px;background:#238636;width:0%;transition:width .1s;flex-shrink:0}
+
+    #viewer{flex:1;overflow-y:auto;overflow-x:hidden;background:#010409;display:flex;flex-direction:column;align-items:center;padding:1.5rem .75rem;gap:1.25rem}
+    #viewer::-webkit-scrollbar{width:6px}
+    #viewer::-webkit-scrollbar-track{background:#010409}
+    #viewer::-webkit-scrollbar-thumb{background:#30363d;border-radius:3px}
+    #viewer::-webkit-scrollbar-thumb:hover{background:#238636}
+
+    .page-wrap{position:relative;box-shadow:0 2px 16px rgba(0,0,0,.7);border-radius:3px;overflow:hidden;background:#fff}
+    .page-num{position:absolute;bottom:5px;right:7px;background:rgba(0,0,0,.55);color:#fff;font-size:.6rem;padding:1px 6px;border-radius:3px;pointer-events:none}
+
+    #loading{display:flex;flex-direction:column;align-items:center;gap:1rem;padding:4rem;color:#8b949e}
+    .spin{width:36px;height:36px;border:3px solid #30363d;border-top-color:#238636;border-radius:50%;animation:spin .7s linear infinite}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    footer{background:#161b22;border-top:1px solid #30363d;padding:.5rem 1.5rem;display:flex;align-items:center;justify-content:space-between;font-size:.7rem;color:#8b949e;flex-shrink:0;flex-wrap:wrap;gap:.5rem}
+    footer a{color:#58a6ff;text-decoration:none}
+    footer a:hover{text-decoration:underline}
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="brand">
+    <h1>📄 Correction TD1 — Algorithmique &amp; Programmation en C</h1>
+    <p>Ayoub Aguezar &nbsp;·&nbsp; Université Moulay Ismail &nbsp;·&nbsp; IAG S5 &nbsp;·&nbsp; 2026/2027</p>
+  </div>
+  <div class="actions">
+    <button class="btn btn-dark" onclick="zoomOut()">🔍 −</button>
+    <button class="btn btn-dark" onclick="zoomIn()">🔍 +</button>
+    <button class="btn btn-dark" onclick="fitWidth()">↔ Fit</button>
+    <a href="../Correction_TD1_Algorithmique_Ayoub_Aguezar_2026-2027.pdf" download class="btn btn-green">⬇ Télécharger</a>
+    <a href="../site/index.html" class="btn btn-blue">📚 Documentation</a>
+    <a href="https://github.com/Ayoub-glitsh/Correction-TD1-Algorithmique" class="btn btn-dark" target="_blank">⭐ GitHub</a>
+  </div>
+</header>
+
+<!-- PROGRESS -->
+<div id="progress"></div>
+
+<!-- TOOLBAR -->
+<div class="toolbar">
+  <span id="page-info">Chargement…</span>
+  <span id="zoom-display">100%</span>
+</div>
+
+<!-- PDF VIEWER -->
+<div id="viewer">
+  <div id="loading">
+    <div class="spin"></div>
+    <span>Chargement du document…</span>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span>Module : Initiation à l'algorithmique et à la programmation en C &nbsp;·&nbsp; Prof. Mohamed Aghroud</span>
+  <span>Rendu avec <a href="https://mozilla.github.io/pdf.js/" target="_blank">PDF.js</a> &nbsp;·&nbsp; <a href="https://github.com/Ayoub-glitsh/Correction-TD1-Algorithmique" target="_blank">Voir le repo</a></span>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+  'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+const PDF_SRC   = '../Correction_TD1_Algorithmique_Ayoub_Aguezar_2026-2027.pdf';
+const viewer    = document.getElementById('viewer');
+const progress  = document.getElementById('progress');
+const pageInfo  = document.getElementById('page-info');
+const zoomDisp  = document.getElementById('zoom-display');
+const loading   = document.getElementById('loading');
+
+let pdf      = null;
+let scale    = 1.5;
+let pages    = [];   // { pdfPage, canvas, wrap }
+
+/* ---------- LOAD ---------- */
+pdfjsLib.getDocument(PDF_SRC).promise
+  .then(doc => {
+    pdf = doc;
+    loading.remove();
+    pageInfo.textContent = `0 / ${doc.numPages} pages`;
+    renderAll();
+  })
+  .catch(err => {
+    loading.innerHTML =
+      `<p style="color:#f85149;text-align:center">
+        ❌ ${err.message}<br><br>
+        <small>Lancez un serveur local :<br>
+        <code>python3 -m http.server 8080</code><br>
+        → <a href="http://localhost:8080/docs/viewer.html" style="color:#58a6ff">
+        localhost:8080/docs/viewer.html</a></small>
+      </p>`;
+  });
+
+/* ---------- RENDER ALL ---------- */
+async function renderAll() {
+  pages = [];
+  for (let n = 1; n <= pdf.numPages; n++) {
+    const pdfPage  = await pdf.getPage(n);
+    const viewport = pdfPage.getViewport({ scale });
+
+    const wrap   = document.createElement('div');
+    wrap.className = 'page-wrap';
+    wrap.id = 'p' + n;
+
+    const canvas = document.createElement('canvas');
+    canvas.width  = viewport.width;
+    canvas.height = viewport.height;
+    wrap.style.width  = viewport.width  + 'px';
+    wrap.style.height = viewport.height + 'px';
+
+    const lbl = document.createElement('div');
+    lbl.className   = 'page-num';
+    lbl.textContent = `${n} / ${pdf.numPages}`;
+
+    wrap.appendChild(canvas);
+    wrap.appendChild(lbl);
+    viewer.appendChild(wrap);
+    pages.push({ pdfPage, canvas, wrap });
+
+    await pdfPage.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+    pageInfo.textContent = `${n} / ${pdf.numPages} pages`;
+  }
+  pageInfo.textContent = `${pdf.numPages} / ${pdf.numPages} pages`;
+  zoomDisp.textContent  = Math.round(scale * 100) + '%';
+  setupScroll();
+}
+
+/* ---------- ZOOM ---------- */
+async function rerender() {
+  zoomDisp.textContent = Math.round(scale * 100) + '%';
+  for (const { pdfPage, canvas, wrap } of pages) {
+    const vp = pdfPage.getViewport({ scale });
+    canvas.width  = vp.width;
+    canvas.height = vp.height;
+    wrap.style.width  = vp.width  + 'px';
+    wrap.style.height = vp.height + 'px';
+    await pdfPage.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+  }
+}
+function zoomIn()  { if (scale < 3.0) { scale = +(scale + 0.2).toFixed(1); rerender(); } }
+function zoomOut() { if (scale > 0.4) { scale = +(scale - 0.2).toFixed(1); rerender(); } }
+function fitWidth() {
+  if (!pages.length) return;
+  const avail = viewer.clientWidth - 32;
+  pages[0].pdfPage.getViewport({ scale: 1 }).then
+    ? (() => {
+        const vp = pages[0].pdfPage.getViewport({ scale: 1 });
+        scale = +(avail / vp.width).toFixed(2);
+        rerender();
+      })()
+    : null;
+}
+
+/* ---------- SCROLL PROGRESS ---------- */
+function setupScroll() {
+  viewer.addEventListener('scroll', () => {
+    const { scrollTop, scrollHeight, clientHeight } = viewer;
+    const pct = scrollHeight > clientHeight
+      ? (scrollTop / (scrollHeight - clientHeight)) * 100 : 0;
+    progress.style.width = pct + '%';
+  });
+}
+</script>
+</body>
+</html>

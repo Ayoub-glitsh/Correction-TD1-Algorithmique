@@ -1,48 +1,54 @@
 # TD1 Algorithmique – Correction complète
 
+![Algorithmique](https://img.shields.io/badge/Module-Algorithmique%20%26%20C-1e3a5f?style=flat-square)
+![IAG S5](https://img.shields.io/badge/Filière-IAG%20S5-d4a017?style=flat-square)
+![UMI](https://img.shields.io/badge/Université-Moulay%20Ismail-238636?style=flat-square)
+![Exercices](https://img.shields.io/badge/Exercices-16-blue?style=flat-square)
+![Statut](https://img.shields.io/badge/Statut-Complet-brightgreen?style=flat-square)
+
 **Université Moulay Ismail** | Faculté d'Économie et de Gestion – Errachidia  
 **Filière :** Licence d'Excellence IAG – Semestre 5  
 **Module :** Initiation à l'algorithmique et à la programmation en C  
-**Professeur :** Mohamed Aghroud | **Étudiant :** Ayoub Aguezar | **Année :** 2026/2027
+**Professeur :** Mohamed Aghroud &nbsp;·&nbsp; **Étudiant :** Ayoub Aguezar &nbsp;·&nbsp; **Année :** 2026/2027
 
 ---
 
-## 📄 Visionneuse PDF intégrée
+## 📄 Document original – Correction TD1
 
-> GitHub ne supporte pas les iframes dans les README. Le fichier **`preview.html`** à la racine du projet est une visionneuse PDF complète — clonez le repo et ouvrez-le localement, ou utilisez le lien GitHub Pages ci-dessous.
+> **GitHub bloque les `<iframe>` dans les fichiers README.**  
+> Le lecteur PDF avec défilement est hébergé sur **GitHub Pages** et s'ouvre en un clic.
 
-### ▶️ Ouvrir la visionneuse
+<div align="center">
 
-```bash
-# Cloner puis lancer un serveur local
-git clone https://github.com/Ayoub-glitsh/Correction-TD1-Algorithmique.git
-cd Correction-TD1-Algorithmique
-python3 -m http.server 8080
-# Ouvrir → http://localhost:8080/preview.html
-```
+### 📄 Consulter la correction PDF
 
-**Ou directement en ligne (GitHub Pages) :**
+[![Ouvrir le lecteur PDF](https://img.shields.io/badge/📄_Correction_PDF-Ouvrir_le_lecteur-238636?style=for-the-badge&logo=adobeacrobatreader&logoColor=white)](https://ayoub-glitsh.github.io/Correction-TD1-Algorithmique/docs/viewer.html)
 
-[![Visionneuse PDF](https://img.shields.io/badge/📄%20Visionneuse%20PDF%20scrollable-Ouvrir%20preview.html-1e3a5f?style=for-the-badge)](https://ayoub-glitsh.github.io/Correction-TD1-Algorithmique/preview.html)
+[![Documentation complète](https://img.shields.io/badge/📚_Documentation-16_Exercices_corrigés-1e3a5f?style=for-the-badge)](https://ayoub-glitsh.github.io/Correction-TD1-Algorithmique/site/)
 
-[![Documentation](https://img.shields.io/badge/📚%20Documentation%20complète-16%20exercices-d4a017?style=for-the-badge)](https://ayoub-glitsh.github.io/Correction-TD1-Algorithmique/site/)
+</div>
 
-### Fonctionnalités de la visionneuse (`preview.html`)
+Le lecteur intégré propose :
+- Défilement vertical page par page (23 pages)
+- Boutons Zoom + / − et Fit Width
+- Barre de progression de lecture
+- Bouton de téléchargement direct
+- Interface sombre cohérente (thème GitHub Dark)
+- Informations académiques en pied de page
 
-| Fonctionnalité | Détail |
-|----------------|--------|
-| 📜 Scroll vertical | Toutes les 23 pages rendues et scrollables |
-| 🔍 Zoom + / − | Boutons de zoom avec re-rendu |
-| ↔ Fit width | Adapte automatiquement à la largeur |
-| 📊 Barre de progression | Indique l'avancement dans le document |
-| ⬇ Téléchargement | Bouton de téléchargement direct |
-| 🌙 Thème sombre | Interface dark complète |
+> **Pour ouvrir localement :**
+> ```bash
+> git clone https://github.com/Ayoub-glitsh/Correction-TD1-Algorithmique.git
+> cd Correction-TD1-Algorithmique
+> python3 -m http.server 8080
+> # → http://localhost:8080/docs/viewer.html
+> ```
 
 ---
 
 ## Description
 
-Ce projet est un **site de documentation académique** qui présente la correction complète du TD 1 d'algorithmique. Il couvre les 16 exercices du document original en les structurant de façon pédagogique avec :
+Ce projet est un **site de documentation académique** qui présente la correction complète du TD 1 d'algorithmique. Il couvre les 16 exercices du document original avec :
 
 - Énoncé original de chaque exercice
 - Tableaux de traçage pas à pas
@@ -50,7 +56,9 @@ Ce projet est un **site de documentation académique** qui présente la correcti
 - Traductions en langage C
 - Cours théorique (types, opérateurs, structure d'algorithme)
 - Révision générale et glossaire
-- Visionneuse PDF intégrée du document original
+- Visionneuse PDF intégrée
+
+---
 
 ## Contenu des exercices
 
@@ -59,7 +67,7 @@ Ce projet est un **site de documentation académique** qui présente la correcti
 | 01 | Validation des identificateurs |
 | 02 | Variables, constantes et types de données |
 | 03 | Traçage des variables A, B, C, D |
-| 04 | Instruction Ecrire et concaténation |
+| 04 | Instruction Ecrire et concaténation de chaînes |
 | 05 | Expressions arithmétiques, de comparaison et logiques |
 | 06 | Exécution d'un algorithme (A, B, C) |
 | 07 | Affichage d'un algorithme |
@@ -73,68 +81,48 @@ Ce projet est un **site de documentation académique** qui présente la correcti
 | 15 | Calcul de consommation électrique (HT, TVA, TTC) |
 | 16 | Traçage des variables i, s, p |
 
-## Technologies utilisées
-
-- **HTML5** pur (aucun framework)
-- **CSS** personnalisé + **Tailwind CSS** via CDN
-- **JavaScript** vanilla
-- Police **Inter** + **JetBrains Mono** (Google Fonts)
-
-## Lancer le site localement
-
-### Option 1 – Ouvrir directement dans le navigateur
-
-```bash
-# Depuis le dossier du projet
-xdg-open site/index.html
-```
-
-### Option 2 – Serveur local (recommandé pour le PDF)
-
-```bash
-cd site
-python3 -m http.server 8080
-# Puis ouvrir http://localhost:8080
-```
-
-### Option 3 – VS Code Live Server
-
-Installer l'extension **Live Server**, clic droit sur `site/index.html` → *Open with Live Server*.
-
-> **Note :** Le PDF est servi depuis `site/assets/correction-td1.pdf`. Si vous ouvrez `index.html` directement via `file://`, certains navigateurs peuvent bloquer l'iframe PDF. Utilisez un serveur local dans ce cas.
+---
 
 ## Structure du projet
 
 ```
 Correction-TD1-Algorithmique/
+├── docs/
+│   └── viewer.html         ← Lecteur PDF scrollable (GitHub Pages)
 ├── site/
-│   ├── index.html          ← Page principale (toute la documentation)
-│   ├── style.css           ← Styles personnalisés
-│   ├── app.js              ← JavaScript (dark mode, navigation, recherche)
+│   ├── index.html          ← Documentation complète des 16 exercices
+│   ├── style.css
+│   ├── app.js
 │   └── assets/
-│       └── correction-td1.pdf  ← Document PDF original
+│       └── correction-td1.pdf
 ├── Correction_TD1_Algorithmique_Ayoub_Aguezar_2026-2027.pdf
 └── README.md
 ```
 
-## Fonctionnalités
+---
 
-- ✅ Navigation latérale persistante avec surlignage de la section active
-- ✅ Mode sombre / clair avec persistance (localStorage)
-- ✅ Barre de progression de lecture
-- ✅ Recherche dans la documentation
-- ✅ Bouton retour en haut
-- ✅ PDF intégré avec iframe + boutons ouvrir/télécharger
-- ✅ Design responsive (mobile / tablette / bureau)
-- ✅ Tableaux de traçage complets pour tous les exercices
-- ✅ Code C pour chaque algorithme
+## Technologies utilisées
 
-## Déploiement GitHub Pages
-
-1. Pusher le dossier `site/` à la racine d'un dépôt GitHub
-2. Dans *Settings → Pages* → Source : **Deploy from branch** → branche `main`, dossier `/site`
-3. Le site sera accessible à `https://USERNAME.github.io/REPO_NAME/`
+- **HTML5** pur (aucun framework)
+- **CSS** personnalisé + **Tailwind CSS** via CDN
+- **JavaScript** vanilla
+- **PDF.js** pour la visionneuse PDF
+- Police **Inter** + **JetBrains Mono**
 
 ---
 
-*Documentation générée pour un usage académique – IAG S5 2026/2027*
+## Contexte académique
+
+| Champ | Valeur |
+|-------|--------|
+| Université | Université Moulay Ismail |
+| Faculté | Faculté d'Économie et de Gestion — Errachidia |
+| Filière | Licence Excellence IAG (S5) |
+| Module | Initiation à l'algorithmique et à la programmation en C |
+| Professeur | Mohamed Aghroud |
+| Auteur | Ayoub Aguezar |
+| Année universitaire | 2026/2027 |
+
+---
+
+*Documentation académique – IAG S5 2026/2027*
