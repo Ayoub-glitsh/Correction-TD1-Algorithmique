@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TD1 Algorithmique – Ayoub Aguezar</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: { 50:'#eef2ff',100:'#e0e7ff',500:'#1e3a5f',600:'#162d4a',700:'#0f2035',800:'#091525',900:'#040c16' },
+            gold:  { 300:'#fcd34d',400:'#fbbf24',500:'#d4a017',600:'#b8860b' }
+          },
+          fontFamily: { sans: ['Inter','system-ui','sans-serif'] }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-sans">
+
+<!-- READING PROGRESS -->
+<div id="progress-bar" class="fixed top-0 left-0 h-1 bg-gold-500 z-50 transition-all duration-100" style="width:0%"></div>
+
+<!-- HEADER -->
+<header class="fixed top-0 left-0 right-0 z-40 bg-white/90 dark:bg-gray-900/90 backdrop-blur border-b border-gray-200 dark:border-gray-800 h-14">
+  <div class="flex items-center justify-between h-full px-4 max-w-screen-2xl mx-auto">
+    <div class="flex items-center gap-3">
+      <button id="menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <div class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg bg-navy-500 flex items-center justify-center">
+          <span class="text-gold-400 font-bold text-sm">TD</span>
+        </div>
+        <div class="hidden sm:block">
+          <p class="text-xs text-gray-500 dark:text-gray-400 leading-none">UMI – IAG S5</p>
+          <p class="text-sm font-semibold text-navy-500 dark:text-white leading-tight">TD1 Algorithmique</p>
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2">
+      <div class="relative hidden md:block">
+        <input id="search-input" type="text" placeholder="Rechercher…" class="pl-8 pr-3 py-1.5 text-sm rounded-lg border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 focus:outline-none focus:ring-2 focus:ring-navy-500 w-48" />
+        <svg class="absolute left-2.5 top-2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+      </div>
+      <a href="assets/correction-td1.pdf" download class="flex items-center gap-1.5 px-3 py-1.5 text-sm rounded-lg bg-navy-500 text-white hover:bg-navy-600 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414A1 1 0 0119 9.414V19a2 2 0 01-2 2z"/></svg>
+        <span class="hidden sm:inline">PDF</span>
+      </a>
+      <button id="theme-btn" class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+        <svg id="sun-icon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+        <svg id="moon-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- LAYOUT -->
+<div class="flex pt-14 min-h-screen">
+
+<!-- SIDEBAR -->
+<aside id="sidebar" class="fixed lg:sticky top-14 left-0 z-30 w-64 h-[calc(100vh-3.5rem)] bg-white dark:bg-gray-900 border-r border-gray-200 dark:border-gray-800 overflow-y-auto transform -translate-x-full lg:translate-x-0 transition-transform duration-300">
+  <nav class="p-4 space-y-1">
+    <a href="#intro" class="nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">📖 Introduction</a>
+    <a href="#cours" class="nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">📚 Cours théorique</a>
+    <div class="pt-2">
+      <p class="px-3 py-1 text-xs font-semibold text-gray-400 uppercase tracking-wider">Exercices</p>
+    </div>
+    <a href="#ex1"  class="nav-link block px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">01 – Identificateurs</a>
+    <a href="#ex2"  class="nav-link block px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">02 – Variables & types</a>
+    <a href="#ex3"  class="nav-link block px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">03 – Traçage A,B,C,D</a>
+    <a href="#ex4"  class="nav-link block px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">04 – Instruction Ecrire</a>
+    <a href="#ex5"  class="nav-link block px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">05 – Expressions</a>
+    <a href="#ex6"  class="nav-link block px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">06 – Exécution algo</a>
+    <a href="#ex7"  class="nav-link block px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">07 – Affichage algo</a>
+    <a href="#ex8"  class="nav-link block px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">08 – Message bienvenue</a>
+    <a href="#ex9"  class="nav-link block px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">09 – Salutation prénom</a>
+    <a href="#ex10" class="nav-link block px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">10 – Opérations a,b</a>
+    <a href="#ex11" class="nav-link block px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">11 – Permutation A,B</a>
+    <a href="#ex12" class="nav-link block px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">12 – Périmètre cercle</a>
+    <a href="#ex13" class="nav-link block px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">13 – Chiffres d'un nombre</a>
+    <a href="#ex14" class="nav-link block px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">14 – Conversion secondes</a>
+    <a href="#ex15" class="nav-link block px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">15 – Consommation élec.</a>
+    <a href="#ex16" class="nav-link block px-3 py-2 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">16 – Traçage i,s,p</a>
+    <div class="pt-2 border-t border-gray-200 dark:border-gray-800 mt-2">
+      <a href="#revision" class="nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">📝 Révision générale</a>
+      <a href="#glossaire" class="nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">📖 Glossaire</a>
+      <a href="#pdf-viewer" class="nav-link block px-3 py-2 rounded-lg text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">📄 Document original</a>
+    </div>
+  </nav>
+</aside>
+
+<!-- OVERLAY mobile -->
+<div id="overlay" class="fixed inset-0 bg-black/40 z-20 lg:hidden hidden" onclick="closeSidebar()"></div>
+
+<!-- MAIN CONTENT -->
+<main class="flex-1 min-w-0 p-6 lg:p-10 max-w-4xl mx-auto w-full">
+
+<!-- ===== PAGE DE COUVERTURE ===== -->
+<section class="mb-16 rounded-2xl bg-gradient-to-br from-navy-500 to-navy-700 text-white p-8 lg:p-12 shadow-xl">
+  <div class="flex items-start justify-between flex-wrap gap-4">
+    <div>
+      <p class="text-gold-400 text-sm font-semibold uppercase tracking-widest mb-1">Université Moulay Ismail</p>
+      <p class="text-blue-200 text-sm mb-6">Faculté d'Économie et de Gestion – Errachidia</p>
+      <h1 class="text-3xl lg:text-4xl font-bold mb-2">Correction du TD 1</h1>
+      <p class="text-xl text-gold-300 font-medium mb-6">Initiation à l'algorithmique et à la programmation en C</p>
+      <div class="flex flex-wrap gap-3 text-sm">
+        <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20">Licence IAG – Semestre 5</span>
+        <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20">16 Exercices</span>
+        <span class="px-3 py-1 rounded-full bg-white/10 border border-white/20">2026/2027</span>
+      </div>
+    </div>
+    <div class="text-right text-sm text-blue-200 space-y-1">
+      <p><span class="text-white font-medium">Étudiant :</span> Ayoub Aguezar</p>
+      <p><span class="text-white font-medium">Professeur :</span> Mohamed Aghroud</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INTRODUCTION ===== -->
+<section id="intro" class="mb-14">
+  <h2 class="section-title">Introduction générale</h2>
+  <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+    Un <strong>algorithme</strong> est une suite finie et ordonnée d'instructions permettant de résoudre un problème ou d'accomplir une tâche. Avant d'écrire un programme, on écrit l'algorithme en <em>pseudocode</em> – un langage intermédiaire entre le français et un langage de programmation.
+  </p>
+  <p class="text-gray-700 dark:text-gray-300 leading-relaxed mb-4">
+    Le langage <strong>C</strong> traduit directement ces algorithmes en instructions exécutables par la machine. Ce TD couvre les bases : variables, types, opérateurs, entrées/sorties et structures algorithmiques simples.
+  </p>
+  <div class="grid sm:grid-cols-3 gap-4 mt-6">
+    <div class="card-stat"><span class="text-3xl font-bold text-navy-500 dark:text-gold-400">16</span><p class="text-sm text-gray-500 mt-1">Exercices corrigés</p></div>
+    <div class="card-stat"><span class="text-3xl font-bold text-navy-500 dark:text-gold-400">23</span><p class="text-sm text-gray-500 mt-1">Pages du document</p></div>
+    <div class="card-stat"><span class="text-3xl font-bold text-navy-500 dark:text-gold-400">C</span><p class="text-sm text-gray-500 mt-1">Langage cible</p></div>
+  </div>
+</section>
+
+<!-- ===== COURS THÉORIQUE ===== -->
+<section id="cours" class="mb-14">
+  <h2 class="section-title">Cours théorique</h2>
+
+  <div class="space-y-6">
+
+    <!-- Identificateurs -->
+    <div class="theory-card">
+      <h3 class="theory-h3">Identificateurs et règles de nommage</h3>
+      <p class="text-sm text-gray-700 dark:text-gray-300 mb-3">Un identificateur est le nom donné à une variable, une constante ou un algorithme. Règles :</p>
+      <ul class="list-disc list-inside text-sm text-gray-700 dark:text-gray-300 space-y-1">
+        <li>Commence par une <strong>lettre</strong> ou <code>_</code></li>
+        <li>Contient uniquement lettres, chiffres et <code>_</code></li>
+        <li>Ne peut pas être un <strong>mot réservé</strong> (<code>si</code>, <code>entier</code>, <code>réel</code>…)</li>
+        <li>Sensible à la casse en C : <code>Age</code> ≠ <code>age</code></li>
+      </ul>
+      <div class="mt-3 flex gap-3 flex-wrap text-xs">
+        <span class="px-2 py-1 rounded bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200">✓ Moyenne_S3</span>
+        <span class="px-2 py-1 rounded bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200">✓ tauxTVA</span>
+        <span class="px-2 py-1 rounded bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200">✗ 2emeNote</span>
+        <span class="px-2 py-1 rounded bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200">✗ nb etudiants</span>
+        <span class="px-2 py-1 rounded bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200">✗ prix.ht</span>
+      </div>
+    </div>
+
+    <!-- Types de données -->
+    <div class="theory-card">
+      <h3 class="theory-h3">Types de données</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead><tr class="bg-gray-100 dark:bg-gray-700"><th class="text-left p-2 rounded-tl">Type</th><th class="text-left p-2">Pseudocode</th><th class="text-left p-2">C</th><th class="text-left p-2 rounded-tr">Exemple</th></tr></thead>
+          <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+            <tr><td class="p-2">Entier</td><td class="p-2"><code>entier</code></td><td class="p-2"><code>int</code></td><td class="p-2">42, -5</td></tr>
+            <tr><td class="p-2">Réel</td><td class="p-2"><code>réel</code></td><td class="p-2"><code>float/double</code></td><td class="p-2">3.14, -2.5</td></tr>
+            <tr><td class="p-2">Booléen</td><td class="p-2"><code>booléen</code></td><td class="p-2"><code>int (0/1)</code></td><td class="p-2">Vrai, Faux</td></tr>
+            <tr><td class="p-2">Chaîne</td><td class="p-2"><code>chaîne</code></td><td class="p-2"><code>char[]</code></td><td class="p-2">"Bonjour"</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Opérateurs -->
+    <div class="theory-card">
+      <h3 class="theory-h3">Opérateurs</h3>
+      <div class="grid sm:grid-cols-2 gap-4 text-sm">
+        <div>
+          <p class="font-semibold text-navy-500 dark:text-gold-400 mb-2">Arithmétiques</p>
+          <ul class="space-y-1 text-gray-700 dark:text-gray-300">
+            <li><code>+  -  *</code> – addition, soustraction, multiplication</li>
+            <li><code>/</code> – division réelle</li>
+            <li><code>div</code> – division entière (quotient)</li>
+            <li><code>mod</code> – modulo (reste)</li>
+          </ul>
+        </div>
+        <div>
+          <p class="font-semibold text-navy-500 dark:text-gold-400 mb-2">Comparaison &amp; logiques</p>
+          <ul class="space-y-1 text-gray-700 dark:text-gray-300">
+            <li><code>=  ≠  &lt;  &gt;  ≤  ≥</code></li>
+            <li><code>ET</code> – les deux vrais</li>
+            <li><code>OU</code> – au moins un vrai</li>
+            <li><code>NON</code> – négation</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Structure algo -->
+    <div class="theory-card">
+      <h3 class="theory-h3">Structure d'un algorithme</h3>
+      <div class="code-block"><pre><code>Algorithme NomAlgorithme
+Variables
+    nomVar : type
+Constantes
+    NOM_CONST = valeur
+Début
+    Lire(nomVar)
+    nomVar ← expression
+    Ecrire(nomVar)
+Fin</code></pre></div>
+      <p class="text-xs text-gray-500 dark:text-gray-400 mt-2">En C : <code>#include &lt;stdio.h&gt;</code>, <code>int main()</code>, <code>scanf()</code>, <code>printf()</code></p>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ===== EXERCICE 1 ===== -->
+<section id="ex1" class="exercise-section">
+  <div class="exercise-header">
+    <span class="exercise-num">01</span>
+    <div>
+      <h2 class="exercise-title">Identificateurs valides</h2>
+      <p class="exercise-sub">Valider ou invalider des identificateurs et proposer des corrections</p>
+    </div>
+  </div>
+
+  <div class="callout callout-blue mb-4">
+    <strong>Énoncé :</strong> Parmi les identificateurs suivants, lesquels sont valides ? Pour chaque invalide, donner la raison et proposer une correction.
+  </div>
+
+  <div class="callout callout-green mb-4">
+    <strong>Objectif pédagogique :</strong> Maîtriser les règles de nommage des identificateurs en algorithmique et en C.
+  </div>
+
+  <h3 class="subsection-title">Tableau de correction</h3>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead><tr class="bg-navy-500 text-white"><th class="p-3 text-left rounded-tl-lg">Identificateur</th><th class="p-3 text-left">Valide ?</th><th class="p-3 text-left">Raison</th><th class="p-3 text-left rounded-tr-lg">Correction</th></tr></thead>
+      <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+        <tr class="bg-red-50 dark:bg-red-950/30"><td class="p-3 font-mono">note-1</td><td class="p-3"><span class="badge-red">Non</span></td><td class="p-3">Le tiret <code>-</code> est l'opérateur de soustraction</td><td class="p-3 font-mono text-green-600">note_1</td></tr>
+        <tr class="bg-red-50 dark:bg-red-950/30"><td class="p-3 font-mono">Si</td><td class="p-3"><span class="badge-red">Non</span></td><td class="p-3">Mot réservé (instruction conditionnelle)</td><td class="p-3 font-mono text-green-600">valeurSi</td></tr>
+        <tr class="bg-red-50 dark:bg-red-950/30"><td class="p-3 font-mono">entier</td><td class="p-3"><span class="badge-red">Non</span></td><td class="p-3">Mot réservé (nom d'un type)</td><td class="p-3 font-mono text-green-600">nbEntier</td></tr>
+        <tr class="bg-green-50 dark:bg-green-950/30"><td class="p-3 font-mono">Moyenne_S3</td><td class="p-3"><span class="badge-green">Oui</span></td><td class="p-3">Lettres, chiffre et <code>_</code> ; commence par une lettre</td><td class="p-3">—</td></tr>
+        <tr class="bg-green-50 dark:bg-green-950/30"><td class="p-3 font-mono">_total</td><td class="p-3"><span class="badge-green">Oui</span></td><td class="p-3">Le <code>_</code> est admis en début de nom en C</td><td class="p-3">—</td></tr>
+        <tr class="bg-green-50 dark:bg-green-950/30"><td class="p-3 font-mono">tauxTVA</td><td class="p-3"><span class="badge-green">Oui</span></td><td class="p-3">Uniquement des lettres</td><td class="p-3">—</td></tr>
+        <tr class="bg-red-50 dark:bg-red-950/30"><td class="p-3 font-mono">2emeNote</td><td class="p-3"><span class="badge-red">Non</span></td><td class="p-3">Commence par un chiffre</td><td class="p-3 font-mono text-green-600">note2eme</td></tr>
+        <tr class="bg-red-50 dark:bg-red-950/30"><td class="p-3 font-mono">nb etudiants</td><td class="p-3"><span class="badge-red">Non</span></td><td class="p-3">Contient un espace</td><td class="p-3 font-mono text-green-600">nb_etudiants</td></tr>
+        <tr class="bg-red-50 dark:bg-red-950/30"><td class="p-3 font-mono">#code</td><td class="p-3"><span class="badge-red">Non</span></td><td class="p-3">Contient le caractère spécial <code>#</code></td><td class="p-3 font-mono text-green-600">code</td></tr>
+        <tr class="bg-red-50 dark:bg-red-950/30"><td class="p-3 font-mono">prix.ht</td><td class="p-3"><span class="badge-red">Non</span></td><td class="p-3">Contient un point</td><td class="p-3 font-mono text-green-600">prix_ht</td></tr>
+        <tr class="bg-red-50 dark:bg-red-950/30"><td class="p-3 font-mono">val,2</td><td class="p-3"><span class="badge-red">Non</span></td><td class="p-3">Contient une virgule</td><td class="p-3 font-mono text-green-600">val_2</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-yellow mt-4">
+    <strong>À retenir :</strong> Un identificateur valide commence par une lettre ou <code>_</code>, ne contient que lettres/chiffres/<code>_</code>, et n'est pas un mot réservé.
+  </div>
+</section>
+
+<!-- ===== EXERCICE 2 ===== -->
+<section id="ex2" class="exercise-section">
+  <div class="exercise-header">
+    <span class="exercise-num">02</span>
+    <div>
+      <h2 class="exercise-title">Variables, constantes et types</h2>
+      <p class="exercise-sub">Identifier le type et la nature (variable/constante) de chaque donnée</p>
+    </div>
+  </div>
+
+  <div class="callout callout-blue mb-4">
+    <strong>Énoncé :</strong> Compléter le tableau en donnant pour chaque donnée : sa nature (variable/constante), son identifiant et son type.
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead><tr class="bg-navy-500 text-white"><th class="p-3 text-left rounded-tl-lg">Donnée</th><th class="p-3 text-left">Nature</th><th class="p-3 text-left">Identifiant</th><th class="p-3 text-left rounded-tr-lg">Type</th></tr></thead>
+      <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+        <tr><td class="p-3">L'âge d'un étudiant</td><td class="p-3"><span class="badge-blue">Variable</span></td><td class="p-3 font-mono">age</td><td class="p-3">entier</td></tr>
+        <tr><td class="p-3">Le prix d'un article en dirhams</td><td class="p-3"><span class="badge-blue">Variable</span></td><td class="p-3 font-mono">prix</td><td class="p-3">réel</td></tr>
+        <tr><td class="p-3">TVA est 0.20</td><td class="p-3"><span class="badge-purple">Constante</span></td><td class="p-3 font-mono">TVA</td><td class="p-3">réel</td></tr>
+        <tr><td class="p-3">Le prénom d'un étudiant</td><td class="p-3"><span class="badge-blue">Variable</span></td><td class="p-3 font-mono">prenom</td><td class="p-3">chaîne de caractères</td></tr>
+        <tr><td class="p-3">Le nombre d'étudiants de la filière</td><td class="p-3"><span class="badge-blue">Variable</span></td><td class="p-3 font-mono">nbEtudiants</td><td class="p-3">entier</td></tr>
+        <tr><td class="p-3">On utilisera PI = 3.14159</td><td class="p-3"><span class="badge-purple">Constante</span></td><td class="p-3 font-mono">PI</td><td class="p-3">réel</td></tr>
+        <tr><td class="p-3">Le nom de la ville</td><td class="p-3"><span class="badge-blue">Variable</span></td><td class="p-3 font-mono">ville</td><td class="p-3">chaîne de caractères</td></tr>
+        <tr><td class="p-3">L'étudiant est-il boursier ?</td><td class="p-3"><span class="badge-blue">Variable</span></td><td class="p-3 font-mono">boursier</td><td class="p-3">booléen</td></tr>
+        <tr><td class="p-3">La température à Errachidia</td><td class="p-3"><span class="badge-blue">Variable</span></td><td class="p-3 font-mono">temperature</td><td class="p-3">réel</td></tr>
+        <tr><td class="p-3">Le numéro de la CIN</td><td class="p-3"><span class="badge-blue">Variable</span></td><td class="p-3 font-mono">numCIN</td><td class="p-3">chaîne de caractères</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout callout-yellow mt-4">
+    <strong>À retenir :</strong> Une <em>constante</em> garde la même valeur tout au long de l'algorithme. Le numéro de CIN est une chaîne car il contient des lettres et des chiffres.
+  </div>
+</section>
+
+
+<!-- ===== EXERCICE 3 ===== -->
+<section id="ex3" class="exercise-section">
+  <div class="exercise-header">
+    <span class="exercise-num">03</span>
+    <div>
+      <h2 class="exercise-title">Traçage des variables A, B, C, D</h2>
+      <p class="exercise-sub">Suivre l'évolution des variables entières après chaque instruction</p>
+    </div>
+  </div>
+  <div class="callout callout-blue mb-4">
+    <strong>Énoncé :</strong> Compléter le tableau avec les valeurs des variables entières A, B, C et D après chaque instruction. Au départ, les quatre variables valent 0.
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead><tr class="bg-navy-500 text-white"><th class="p-3 text-left rounded-tl-lg">Instruction</th><th class="p-3 text-center">A</th><th class="p-3 text-center">B</th><th class="p-3 text-center">C</th><th class="p-3 text-center">D</th><th class="p-3 text-left rounded-tr-lg">Calcul</th></tr></thead>
+      <tbody class="divide-y divide-gray-100 dark:divide-gray-700 text-center">
+        <tr class="bg-gray-50 dark:bg-gray-800/50"><td class="p-3 text-left italic text-gray-500">Valeurs initiales</td><td class="p-3 font-mono">0</td><td class="p-3 font-mono">0</td><td class="p-3 font-mono">0</td><td class="p-3 font-mono">0</td><td class="p-3 text-left text-gray-400">—</td></tr>
+        <tr><td class="p-3 text-left font-mono">B ← 4</td><td class="p-3 font-mono">0</td><td class="p-3 font-mono font-bold text-blue-600">4</td><td class="p-3 font-mono">0</td><td class="p-3 font-mono">0</td><td class="p-3 text-left text-gray-500">B = 4</td></tr>
+        <tr><td class="p-3 text-left font-mono">C ← B * 3</td><td class="p-3 font-mono">0</td><td class="p-3 font-mono">4</td><td class="p-3 font-mono font-bold text-blue-600">12</td><td class="p-3 font-mono">0</td><td class="p-3 text-left text-gray-500">4 × 3 = 12</td></tr>
+        <tr><td class="p-3 text-left font-mono">A ← C - B * 2</td><td class="p-3 font-mono font-bold text-blue-600">4</td><td class="p-3 font-mono">4</td><td class="p-3 font-mono">12</td><td class="p-3 font-mono">0</td><td class="p-3 text-left text-gray-500">12 - 4×2 = 4</td></tr>
+        <tr><td class="p-3 text-left font-mono">D ← A mod 3</td><td class="p-3 font-mono">4</td><td class="p-3 font-mono">4</td><td class="p-3 font-mono">12</td><td class="p-3 font-mono font-bold text-blue-600">1</td><td class="p-3 text-left text-gray-500">4 mod 3 = 1</td></tr>
+        <tr><td class="p-3 text-left font-mono">B ← B + D * 2</td><td class="p-3 font-mono">4</td><td class="p-3 font-mono font-bold text-blue-600">6</td><td class="p-3 font-mono">12</td><td class="p-3 font-mono">1</td><td class="p-3 text-left text-gray-500">4 + 1×2 = 6</td></tr>
+        <tr><td class="p-3 text-left font-mono">C ← (A + B) div 3</td><td class="p-3 font-mono">4</td><td class="p-3 font-mono">6</td><td class="p-3 font-mono font-bold text-blue-600">3</td><td class="p-3 font-mono">1</td><td class="p-3 text-left text-gray-500">(4+6) div 3 = 3</td></tr>
+        <tr><td class="p-3 text-left font-mono">A ← C - D</td><td class="p-3 font-mono font-bold text-blue-600">2</td><td class="p-3 font-mono">6</td><td class="p-3 font-mono">3</td><td class="p-3 font-mono">1</td><td class="p-3 text-left text-gray-500">3 - 1 = 2</td></tr>
+        <tr class="bg-yellow-50 dark:bg-yellow-950/30"><td class="p-3 text-left font-mono">D ← A * B - C</td><td class="p-3 font-mono">2</td><td class="p-3 font-mono">6</td><td class="p-3 font-mono">3</td><td class="p-3 font-mono font-bold text-green-600">9</td><td class="p-3 text-left text-gray-500">2×6 - 3 = 9</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout-green mt-4">
+    <strong>Résultat final :</strong> A = 2, B = 6, C = 3, D = 9
+  </div>
+</section>
+
+<!-- ===== EXERCICE 4 ===== -->
+<section id="ex4" class="exercise-section">
+  <div class="exercise-header">
+    <span class="exercise-num">04</span>
+    <div>
+      <h2 class="exercise-title">Instruction Ecrire et concaténation</h2>
+      <p class="exercise-sub">Comprendre la différence entre afficher une variable et afficher du texte</p>
+    </div>
+  </div>
+  <div class="callout callout-blue mb-4">
+    <strong>Énoncé :</strong> N ← 7 et S ← "Bonjour". Compléter le tableau d'affichage.
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead><tr class="bg-navy-500 text-white"><th class="p-3 text-left rounded-tl-lg">Instruction</th><th class="p-3 text-left">Affichage</th><th class="p-3 text-left rounded-tr-lg">Explication</th></tr></thead>
+      <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+        <tr><td class="p-3 font-mono">Ecrire(N)</td><td class="p-3 font-mono text-green-600">7</td><td class="p-3 text-gray-600 dark:text-gray-400">Valeur de N</td></tr>
+        <tr><td class="p-3 font-mono">Ecrire("N")</td><td class="p-3 font-mono text-green-600">N</td><td class="p-3 text-gray-600 dark:text-gray-400">Texte entre guillemets, pas la valeur</td></tr>
+        <tr><td class="p-3 font-mono">Ecrire(N * 2, " ", N mod 4)</td><td class="p-3 font-mono text-green-600">14 3</td><td class="p-3 text-gray-600 dark:text-gray-400">7×2=14 ; 7 mod 4=3</td></tr>
+        <tr><td class="p-3 font-mono">Ecrire("N * 2")</td><td class="p-3 font-mono text-green-600">N * 2</td><td class="p-3 text-gray-600 dark:text-gray-400">Texte affiché sans calcul</td></tr>
+        <tr><td class="p-3 font-mono">Ecrire(S)</td><td class="p-3 font-mono text-green-600">Bonjour</td><td class="p-3 text-gray-600 dark:text-gray-400">Valeur de S</td></tr>
+        <tr><td class="p-3 font-mono">Ecrire("S = ", S)</td><td class="p-3 font-mono text-green-600">S = Bonjour</td><td class="p-3 text-gray-600 dark:text-gray-400">Texte puis valeur de S</td></tr>
+        <tr><td class="p-3 font-mono">A ← S + " les étudiants !"</td><td class="p-3 text-gray-400 italic">(aucun affichage)</td><td class="p-3 text-gray-600 dark:text-gray-400">Affectation : A reçoit la concaténation</td></tr>
+        <tr class="bg-yellow-50 dark:bg-yellow-950/30"><td class="p-3 font-mono">Ecrire(A)</td><td class="p-3 font-mono text-green-600">Bonjour les étudiants !</td><td class="p-3 text-gray-600 dark:text-gray-400">Valeur de A après concaténation</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ===== EXERCICE 5 ===== -->
+<section id="ex5" class="exercise-section">
+  <div class="exercise-header">
+    <span class="exercise-num">05</span>
+    <div>
+      <h2 class="exercise-title">Expressions arithmétiques et logiques</h2>
+      <p class="exercise-sub">Évaluer des expressions et déterminer leur type</p>
+    </div>
+  </div>
+  <div class="callout callout-blue mb-4">
+    <strong>Énoncé :</strong> a ← 7, b ← 2 (entiers), x ← 5.0 (réel). Donner la valeur et le type de chaque expression.
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead><tr class="bg-navy-500 text-white"><th class="p-3 text-left rounded-tl-lg">Expression</th><th class="p-3 text-center">Valeur</th><th class="p-3 text-center">Type</th><th class="p-3 text-left rounded-tr-lg">Justification</th></tr></thead>
+      <tbody class="divide-y divide-gray-100 dark:divide-gray-700">
+        <tr><td class="p-3 font-mono">a div b</td><td class="p-3 text-center font-mono font-bold">3</td><td class="p-3 text-center"><span class="badge-blue">entier</span></td><td class="p-3 text-gray-600 dark:text-gray-400">Quotient entier de 7 par 2</td></tr>
+        <tr><td class="p-3 font-mono">a mod b</td><td class="p-3 text-center font-mono font-bold">1</td><td class="p-3 text-center"><span class="badge-blue">entier</span></td><td class="p-3 text-gray-600 dark:text-gray-400">Reste : 7 - 2×3 = 1</td></tr>
+        <tr><td class="p-3 font-mono">x / b</td><td class="p-3 text-center font-mono font-bold">2.5</td><td class="p-3 text-center"><span class="badge-green">réel</span></td><td class="p-3 text-gray-600 dark:text-gray-400">5.0 / 2 = 2.5</td></tr>
+        <tr><td class="p-3 font-mono">(a &gt; b) ET (b &gt; 3)</td><td class="p-3 text-center font-mono font-bold text-red-600">Faux</td><td class="p-3 text-center"><span class="badge-purple">booléen</span></td><td class="p-3 text-gray-600 dark:text-gray-400">Vrai ET Faux = Faux</td></tr>
+        <tr><td class="p-3 font-mono">NON (a = 7) OU (b ≠ 2)</td><td class="p-3 text-center font-mono font-bold text-red-600">Faux</td><td class="p-3 text-center"><span class="badge-purple">booléen</span></td><td class="p-3 text-gray-600 dark:text-gray-400">NON(Vrai) OU Faux = Faux OU Faux = Faux</td></tr>
+        <tr class="bg-green-50 dark:bg-green-950/30"><td class="p-3 font-mono">(a mod 2 = 1) ET (x ≥ 5)</td><td class="p-3 text-center font-mono font-bold text-green-600">Vrai</td><td class="p-3 text-center"><span class="badge-purple">booléen</span></td><td class="p-3 text-gray-600 dark:text-gray-400">Vrai ET Vrai = Vrai</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+
+<!-- ===== EXERCICE 6 ===== -->
+<section id="ex6" class="exercise-section">
+  <div class="exercise-header">
+    <span class="exercise-num">06</span>
+    <div>
+      <h2 class="exercise-title">Exécution d'un algorithme – A, B, C</h2>
+      <p class="exercise-sub">Tracer l'exécution pas à pas d'un algorithme</p>
+    </div>
+  </div>
+  <div class="callout callout-blue mb-4">
+    <strong>Énoncé :</strong> Quelles sont les valeurs de A, B et C après exécution de cet algorithme ?
+  </div>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <div class="code-block"><pre><code>Algorithme Exercice6
+Variables
+    A, B, C : entier
+Début
+    A ← -4
+    B ← 3
+    C ← A + B
+    A ← C * B
+    B ← A - C
+    C ← B - A
+Fin</code></pre></div>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-sm">
+        <thead><tr class="bg-navy-500 text-white"><th class="p-2 text-left rounded-tl">Instruction</th><th class="p-2 text-center">A</th><th class="p-2 text-center">B</th><th class="p-2 text-center rounded-tr">C</th></tr></thead>
+        <tbody class="divide-y divide-gray-100 dark:divide-gray-700 text-center">
+          <tr><td class="p-2 text-left font-mono text-sm">A ← -4</td><td class="p-2 font-mono font-bold text-blue-600">-4</td><td class="p-2 font-mono text-gray-400">—</td><td class="p-2 font-mono text-gray-400">—</td></tr>
+          <tr><td class="p-2 text-left font-mono text-sm">B ← 3</td><td class="p-2 font-mono">-4</td><td class="p-2 font-mono font-bold text-blue-600">3</td><td class="p-2 font-mono text-gray-400">—</td></tr>
+          <tr><td class="p-2 text-left font-mono text-sm">C ← A + B</td><td class="p-2 font-mono">-4</td><td class="p-2 font-mono">3</td><td class="p-2 font-mono font-bold text-blue-600">-1</td></tr>
+          <tr><td class="p-2 text-left font-mono text-sm">A ← C * B</td><td class="p-2 font-mono font-bold text-blue-600">-3</td><td class="p-2 font-mono">3</td><td class="p-2 font-mono">-1</td></tr>
+          <tr><td class="p-2 text-left font-mono text-sm">B ← A - C</td><td class="p-2 font-mono">-3</td><td class="p-2 font-mono font-bold text-blue-600">-2</td><td class="p-2 font-mono">-1</td></tr>
+          <tr class="bg-yellow-50 dark:bg-yellow-950/30"><td class="p-2 text-left font-mono text-sm">C ← B - A</td><td class="p-2 font-mono">-3</td><td class="p-2 font-mono">-2</td><td class="p-2 font-mono font-bold text-green-600">1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="callout callout-green mt-4">
+    <strong>Résultat final :</strong> A = -3, B = -2, C = 1
+  </div>
+</section>
+
+<!-- ===== EXERCICE 7 ===== -->
+<section id="ex7" class="exercise-section">
+  <div class="exercise-header">
+    <span class="exercise-num">07</span>
+    <div>
+      <h2 class="exercise-title">Affichage d'un algorithme</h2>
+      <p class="exercise-sub">Déterminer ce qu'affiche un algorithme à l'exécution</p>
+    </div>
+  </div>
+  <div class="callout callout-blue mb-4">
+    <strong>Énoncé :</strong> Qu'affiche cet algorithme ?
+  </div>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div class="code-block"><pre><code>Algorithme Exercice7
+Variables
+    E1, E2 : entier
+    R1     : réel
+Début
+    E1 ← 4
+    E2 ← 3 * (E1 - 1)
+    R1 ← E2 / 2
+    Ecrire(E1, " ", E2, " ", R1)
+Fin</code></pre></div>
+    <div class="space-y-3">
+      <div class="bg-gray-50 dark:bg-gray-800 rounded-lg p-4 text-sm space-y-2">
+        <p><span class="font-mono text-blue-600">E1</span> = 4</p>
+        <p><span class="font-mono text-blue-600">E2</span> = 3 × (4 − 1) = 3 × 3 = <strong>9</strong></p>
+        <p><span class="font-mono text-blue-600">R1</span> = 9 / 2 = <strong>4.5</strong> <span class="text-gray-400">(division réelle)</span></p>
+      </div>
+      <div class="bg-black rounded-lg p-4">
+        <p class="text-xs text-gray-400 mb-1">Sortie :</p>
+        <p class="font-mono text-green-400 text-lg">4 9 4.5</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXERCICE 8 ===== -->
+<section id="ex8" class="exercise-section">
+  <div class="exercise-header">
+    <span class="exercise-num">08</span>
+    <div>
+      <h2 class="exercise-title">Affichage d'un message de bienvenue</h2>
+      <p class="exercise-sub">Écrire un algorithme qui affiche un message sur deux lignes</p>
+    </div>
+  </div>
+  <div class="callout callout-blue mb-4">
+    <strong>Énoncé :</strong> Écrire un algorithme qui affiche sur deux lignes :<br/>
+    <em>Bienvenue à la Faculté d'Economie et de Gestion - Errachidia.</em><br/>
+    <em>Module : initiation à l'algorithmique et à la programmation en C.</em>
+  </div>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <h3 class="subsection-title">Algorithme</h3>
+      <div class="code-block"><pre><code>Algorithme Bienvenue
+Début
+    Ecrire("Bienvenue à la Faculté")
+    Ecrire("d'Economie et de Gestion")
+    Ecrire("- Errachidia.")
+    Ecrire("Module : initiation à")
+    Ecrire("l'algorithmique et à la")
+    Ecrire("programmation en C.")
+Fin</code></pre></div>
+    </div>
+    <div>
+      <h3 class="subsection-title">Code C équivalent</h3>
+      <div class="code-block"><pre><code>#include &lt;stdio.h&gt;
+int main() {
+    printf("Bienvenue a la Faculte");
+    printf("d'Economie et de Gestion");
+    printf(" - Errachidia.\n");
+    printf("Module : initiation a");
+    printf(" l'algorithmique et a la");
+    printf(" programmation en C.\n");
+    return 0;
+}</code></pre></div>
+    </div>
+  </div>
+  <div class="callout callout-yellow mt-4">
+    <strong>Note :</strong> La correction originale de cet exercice est sous forme manuscrite dans le document PDF (page 7). L'algorithme ci-dessus est la correction type attendue.
+  </div>
+</section>
+
+<!-- ===== EXERCICE 9 ===== -->
+<section id="ex9" class="exercise-section">
+  <div class="exercise-header">
+    <span class="exercise-num">09</span>
+    <div>
+      <h2 class="exercise-title">Salutation personnalisée</h2>
+      <p class="exercise-sub">Lire un prénom et afficher un message personnalisé</p>
+    </div>
+  </div>
+  <div class="callout callout-blue mb-4">
+    <strong>Énoncé :</strong> Écrire un algorithme qui demande à l'utilisateur son prénom, puis lui répond « Bonjour » suivi de son prénom et du message « bienvenu ! ».<br/>
+    <em>Exemple : Bonjour Ahmed, bienvenu !</em>
+  </div>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <h3 class="subsection-title">Algorithme</h3>
+      <div class="code-block"><pre><code>Algorithme Salutation
+Variables
+    prenom : chaîne
+Début
+    Ecrire("Entrez votre prénom : ")
+    Lire(prenom)
+    Ecrire("Bonjour ", prenom, ", bienvenu !")
+Fin</code></pre></div>
+    </div>
+    <div>
+      <h3 class="subsection-title">Code C équivalent</h3>
+      <div class="code-block"><pre><code>#include &lt;stdio.h&gt;
+int main() {
+    char prenom[50];
+    printf("Entrez votre prenom : ");
+    scanf("%s", prenom);
+    printf("Bonjour %s, bienvenu !\n",
+           prenom);
+    return 0;
+}</code></pre></div>
+    </div>
+  </div>
+  <div class="bg-black rounded-lg p-4 mt-4">
+    <p class="text-xs text-gray-400 mb-1">Exemple d'exécution :</p>
+    <p class="font-mono text-yellow-400">Entrez votre prénom : Ahmed</p>
+    <p class="font-mono text-green-400">Bonjour Ahmed, bienvenu !</p>
+  </div>
+</section>
+
+
+<!-- ===== EXERCICE 10 ===== -->
+<section id="ex10" class="exercise-section">
+  <div class="exercise-header">
+    <span class="exercise-num">10</span>
+    <div>
+      <h2 class="exercise-title">Opérations sur deux entiers</h2>
+      <p class="exercise-sub">Somme, différence, produit, division réelle, division entière, reste</p>
+    </div>
+  </div>
+  <div class="callout callout-blue mb-4">
+    <strong>Énoncé :</strong> Écrire un algorithme qui demande deux entiers a et b (b ≠ 0), puis affiche leur somme, différence, produit, division réelle a/b, division entière et reste.
+  </div>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <h3 class="subsection-title">Algorithme</h3>
+      <div class="code-block"><pre><code>Algorithme Operations
+Variables
+    a, b : entier
+Début
+    Ecrire("Entrez a : ")
+    Lire(a)
+    Ecrire("Entrez b (non nul) : ")
+    Lire(b)
+    Ecrire("Somme      : ", a + b)
+    Ecrire("Différence : ", a - b)
+    Ecrire("Produit    : ", a * b)
+    Ecrire("Division   : ", a / b)
+    Ecrire("Div entière: ", a div b)
+    Ecrire("Reste      : ", a mod b)
+Fin</code></pre></div>
+    </div>
+    <div>
+      <h3 class="subsection-title">Code C équivalent</h3>
+      <div class="code-block"><pre><code>#include &lt;stdio.h&gt;
+int main() {
+    int a, b;
+    printf("Entrez a : "); scanf("%d",&a);
+    printf("Entrez b : "); scanf("%d",&b);
+    printf("Somme      : %d\n", a+b);
+    printf("Difference : %d\n", a-b);
+    printf("Produit    : %d\n", a*b);
+    printf("Division   : %.2f\n",
+           (float)a/b);
+    printf("Div entiere: %d\n", a/b);
+    printf("Reste      : %d\n", a%b);
+    return 0;
+}</code></pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXERCICE 11 ===== -->
+<section id="ex11" class="exercise-section">
+  <div class="exercise-header">
+    <span class="exercise-num">11</span>
+    <div>
+      <h2 class="exercise-title">Permutation de deux variables</h2>
+      <p class="exercise-sub">Échanger les valeurs de A et B sans perdre de données</p>
+    </div>
+  </div>
+  <div class="callout callout-blue mb-4">
+    <strong>Énoncé :</strong> Écrire un algorithme qui permute le contenu de deux variables entières A et B.
+  </div>
+  <div class="callout callout-yellow mb-4">
+    <strong>Concept clé :</strong> On ne peut pas faire directement A ← B puis B ← A car la première affectation écrase la valeur originale de A. On utilise une variable temporaire <code>temp</code>.
+  </div>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <h3 class="subsection-title">Algorithme</h3>
+      <div class="code-block"><pre><code>Algorithme Permutation
+Variables
+    A, B, temp : entier
+Début
+    Ecrire("Entrez A : ") Lire(A)
+    Ecrire("Entrez B : ") Lire(B)
+    temp ← A
+    A ← B
+    B ← temp
+    Ecrire("A = ", A)
+    Ecrire("B = ", B)
+Fin</code></pre></div>
+    </div>
+    <div>
+      <h3 class="subsection-title">Simulation (A=5, B=8)</h3>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead><tr class="bg-navy-500 text-white"><th class="p-2 rounded-tl">Étape</th><th class="p-2 text-center">A</th><th class="p-2 text-center">B</th><th class="p-2 rounded-tr text-center">temp</th></tr></thead>
+          <tbody class="divide-y divide-gray-100 dark:divide-gray-700 text-center">
+            <tr><td class="p-2 text-left text-sm">Avant</td><td class="p-2 font-mono">5</td><td class="p-2 font-mono">8</td><td class="p-2 font-mono text-gray-400">—</td></tr>
+            <tr><td class="p-2 text-left text-sm">temp ← A</td><td class="p-2 font-mono">5</td><td class="p-2 font-mono">8</td><td class="p-2 font-mono font-bold text-blue-600">5</td></tr>
+            <tr><td class="p-2 text-left text-sm">A ← B</td><td class="p-2 font-mono font-bold text-blue-600">8</td><td class="p-2 font-mono">8</td><td class="p-2 font-mono">5</td></tr>
+            <tr class="bg-green-50 dark:bg-green-950/30"><td class="p-2 text-left text-sm">B ← temp</td><td class="p-2 font-mono">8</td><td class="p-2 font-mono font-bold text-green-600">5</td><td class="p-2 font-mono">5</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXERCICE 12 ===== -->
+<section id="ex12" class="exercise-section">
+  <div class="exercise-header">
+    <span class="exercise-num">12</span>
+    <div>
+      <h2 class="exercise-title">Périmètre d'un cercle</h2>
+      <p class="exercise-sub">Utiliser une constante PI pour calculer le périmètre</p>
+    </div>
+  </div>
+  <div class="callout callout-blue mb-4">
+    <strong>Énoncé :</strong> Écrire un algorithme qui demande le rayon d'un cercle, puis calcule et affiche son périmètre. Utiliser la constante PI = 3.14159.
+  </div>
+  <div class="callout callout-yellow mb-3">
+    <strong>Formule :</strong> Périmètre = 2 × PI × rayon
+  </div>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <h3 class="subsection-title">Algorithme</h3>
+      <div class="code-block"><pre><code>Algorithme Perimetre
+Constantes
+    PI = 3.14159
+Variables
+    rayon, perimetre : réel
+Début
+    Ecrire("Entrez le rayon : ")
+    Lire(rayon)
+    perimetre ← 2 * PI * rayon
+    Ecrire("Périmètre = ", perimetre)
+Fin</code></pre></div>
+    </div>
+    <div>
+      <h3 class="subsection-title">Code C équivalent</h3>
+      <div class="code-block"><pre><code>#include &lt;stdio.h&gt;
+#define PI 3.14159
+int main() {
+    float rayon, perimetre;
+    printf("Entrez le rayon : ");
+    scanf("%f", &rayon);
+    perimetre = 2 * PI * rayon;
+    printf("Perimetre = %.2f\n",
+           perimetre);
+    return 0;
+}</code></pre></div>
+    </div>
+  </div>
+  <div class="bg-black rounded-lg p-4 mt-4">
+    <p class="text-xs text-gray-400 mb-1">Test (rayon = 5) :</p>
+    <p class="font-mono text-green-400">Périmètre = 31.42</p>
+  </div>
+</section>
+
+<!-- ===== EXERCICE 13 ===== -->
+<section id="ex13" class="exercise-section">
+  <div class="exercise-header">
+    <span class="exercise-num">13</span>
+    <div>
+      <h2 class="exercise-title">Extraction des chiffres d'un nombre</h2>
+      <p class="exercise-sub">Utiliser div et mod pour extraire centaines, dizaines et unités</p>
+    </div>
+  </div>
+  <div class="callout callout-blue mb-4">
+    <strong>Énoncé :</strong> Écrire un algorithme qui lit un entier de trois chiffres (ex. 347), puis affiche ses chiffres des centaines, dizaines et unités, ainsi que leur somme (3+4+7=14).
+  </div>
+  <div class="callout callout-yellow mb-3">
+    <strong>Formules :</strong> centaines = n div 100 &nbsp;|&nbsp; dizaines = (n mod 100) div 10 &nbsp;|&nbsp; unités = n mod 10
+  </div>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <h3 class="subsection-title">Algorithme</h3>
+      <div class="code-block"><pre><code>Algorithme Chiffres
+Variables
+    n, c, d, u : entier
+Début
+    Ecrire("Entrez un entier 3 chiffres : ")
+    Lire(n)
+    c ← n div 100
+    d ← (n mod 100) div 10
+    u ← n mod 10
+    Ecrire("Centaines : ", c)
+    Ecrire("Dizaines  : ", d)
+    Ecrire("Unités    : ", u)
+    Ecrire("Somme     : ", c + d + u)
+Fin</code></pre></div>
+    </div>
+    <div>
+      <h3 class="subsection-title">Simulation (n = 347)</h3>
+      <div class="space-y-2 text-sm">
+        <div class="bg-gray-50 dark:bg-gray-800 rounded p-3 font-mono">c = 347 div 100 = <span class="text-blue-600 font-bold">3</span></div>
+        <div class="bg-gray-50 dark:bg-gray-800 rounded p-3 font-mono">d = (347 mod 100) div 10 = 47 div 10 = <span class="text-blue-600 font-bold">4</span></div>
+        <div class="bg-gray-50 dark:bg-gray-800 rounded p-3 font-mono">u = 347 mod 10 = <span class="text-blue-600 font-bold">7</span></div>
+        <div class="bg-green-50 dark:bg-green-900 rounded p-3 font-mono">Somme = 3 + 4 + 7 = <span class="text-green-600 font-bold">14</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== EXERCICE 14 ===== -->
+<section id="ex14" class="exercise-section">
+  <div class="exercise-header">
+    <span class="exercise-num">14</span>
+    <div>
+      <h2 class="exercise-title">Conversion de secondes en heures:minutes:secondes</h2>
+      <p class="exercise-sub">Utiliser div et mod pour convertir une durée en secondes</p>
+    </div>
+  </div>
+  <div class="callout callout-blue mb-4">
+    <strong>Énoncé :</strong> Écrire un algorithme qui lit une durée en secondes et l'affiche sous la forme <em>…h:…m:…s</em>.<br/>
+    Exemple : 3725 → 01h:02m:05s
+  </div>
+  <div class="callout callout-yellow mb-3">
+    <strong>Formules :</strong> heures = duree div 3600 &nbsp;|&nbsp; minutes = (duree mod 3600) div 60 &nbsp;|&nbsp; secondes = duree mod 60
+  </div>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <h3 class="subsection-title">Algorithme</h3>
+      <div class="code-block"><pre><code>Algorithme ConversionTemps
+Variables
+    duree, h, m, s : entier
+Début
+    Ecrire("Durée en secondes : ")
+    Lire(duree)
+    h ← duree div 3600
+    m ← (duree mod 3600) div 60
+    s ← duree mod 60
+    Ecrire(h, "h:", m, "m:", s, "s")
+Fin</code></pre></div>
+    </div>
+    <div>
+      <h3 class="subsection-title">Simulation (duree = 3725)</h3>
+      <div class="space-y-2 text-sm">
+        <div class="bg-gray-50 dark:bg-gray-800 rounded p-3 font-mono">h = 3725 div 3600 = <span class="text-blue-600 font-bold">1</span></div>
+        <div class="bg-gray-50 dark:bg-gray-800 rounded p-3 font-mono">m = (3725 mod 3600) div 60<br/>= 125 div 60 = <span class="text-blue-600 font-bold">2</span></div>
+        <div class="bg-gray-50 dark:bg-gray-800 rounded p-3 font-mono">s = 3725 mod 60 = <span class="text-blue-600 font-bold">5</span></div>
+        <div class="bg-black rounded p-3 font-mono text-green-400">01h:02m:05s</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXERCICE 15 ===== -->
+<section id="ex15" class="exercise-section">
+  <div class="exercise-header">
+    <span class="exercise-num">15</span>
+    <div>
+      <h2 class="exercise-title">Calcul de consommation électrique</h2>
+      <p class="exercise-sub">Calculer HT, TVA et TTC à partir des index du compteur</p>
+    </div>
+  </div>
+  <div class="callout callout-blue mb-4">
+    <strong>Énoncé :</strong> Prix du kWh = 1.20 DH, TVA = 14 %. Lire l'ancien et le nouvel index, puis afficher la consommation, le montant HT, la TVA et le TTC.<br/>
+    Test : ancien index = 1250, nouvel index = 1400.
+  </div>
+  <div class="grid md:grid-cols-2 gap-6">
+    <div>
+      <h3 class="subsection-title">Algorithme</h3>
+      <div class="code-block"><pre><code>Algorithme Electricite
+Constantes
+    PRIX_KWH = 1.20
+    TAUX_TVA = 0.14
+Variables
+    ancienIndex, nouvelIndex : réel
+    conso, ht, tva, ttc      : réel
+Début
+    Ecrire("Ancien index : ")
+    Lire(ancienIndex)
+    Ecrire("Nouvel index : ")
+    Lire(nouvelIndex)
+    conso ← nouvelIndex - ancienIndex
+    ht    ← conso * PRIX_KWH
+    tva   ← ht * TAUX_TVA
+    ttc   ← ht + tva
+    Ecrire("Consommation : ", conso, " kWh")
+    Ecrire("Montant HT   : ", ht, " DH")
+    Ecrire("TVA (14%)    : ", tva, " DH")
+    Ecrire("Montant TTC  : ", ttc, " DH")
+Fin</code></pre></div>
+    </div>
+    <div>
+      <h3 class="subsection-title">Test (1250 → 1400)</h3>
+      <div class="space-y-2 text-sm">
+        <div class="bg-gray-50 dark:bg-gray-800 rounded p-3 font-mono">conso = 1400 - 1250 = <span class="text-blue-600 font-bold">150 kWh</span></div>
+        <div class="bg-gray-50 dark:bg-gray-800 rounded p-3 font-mono">HT  = 150 × 1.20 = <span class="text-blue-600 font-bold">180.00 DH</span></div>
+        <div class="bg-gray-50 dark:bg-gray-800 rounded p-3 font-mono">TVA = 180 × 0.14 = <span class="text-blue-600 font-bold">25.20 DH</span></div>
+        <div class="bg-green-50 dark:bg-green-900 rounded p-3 font-mono">TTC = 180 + 25.20 = <span class="text-green-600 font-bold">205.20 DH</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXERCICE 16 ===== -->
+<section id="ex16" class="exercise-section">
+  <div class="exercise-header">
+    <span class="exercise-num">16</span>
+    <div>
+      <h2 class="exercise-title">Traçage des variables i, s, p</h2>
+      <p class="exercise-sub">Suivre l'évolution de trois variables pas à pas</p>
+    </div>
+  </div>
+  <div class="callout callout-blue mb-4">
+    <strong>Énoncé :</strong> Compléter le tableau avec les valeurs de i, s et p après chaque instruction.
+  </div>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm">
+      <thead><tr class="bg-navy-500 text-white"><th class="p-3 text-left rounded-tl-lg">Instruction</th><th class="p-3 text-center">i</th><th class="p-3 text-center">s</th><th class="p-3 text-center rounded-tr-lg">p</th></tr></thead>
+      <tbody class="divide-y divide-gray-100 dark:divide-gray-700 text-center">
+        <tr><td class="p-3 text-left font-mono">i ← 0</td><td class="p-3 font-mono font-bold text-blue-600">0</td><td class="p-3 font-mono text-gray-400">—</td><td class="p-3 font-mono text-gray-400">—</td></tr>
+        <tr><td class="p-3 text-left font-mono">s ← 0</td><td class="p-3 font-mono">0</td><td class="p-3 font-mono font-bold text-blue-600">0</td><td class="p-3 font-mono text-gray-400">—</td></tr>
+        <tr><td class="p-3 text-left font-mono">p ← 1</td><td class="p-3 font-mono">0</td><td class="p-3 font-mono">0</td><td class="p-3 font-mono font-bold text-blue-600">1</td></tr>
+        <tr><td class="p-3 text-left font-mono">i ← i + 1</td><td class="p-3 font-mono font-bold text-blue-600">1</td><td class="p-3 font-mono">0</td><td class="p-3 font-mono">1</td></tr>
+        <tr><td class="p-3 text-left font-mono">s ← s + 3</td><td class="p-3 font-mono">1</td><td class="p-3 font-mono font-bold text-blue-600">3</td><td class="p-3 font-mono">1</td></tr>
+        <tr class="bg-yellow-50 dark:bg-yellow-950/30"><td class="p-3 text-left font-mono">p ← p * 3</td><td class="p-3 font-mono">1</td><td class="p-3 font-mono">3</td><td class="p-3 font-mono font-bold text-green-600">3</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="callout callout-green mt-4">
+    <strong>Valeurs finales :</strong> i = 1, s = 3, p = 3 &nbsp;|&nbsp; <em>« — » signifie que la variable n'a pas encore reçu de valeur.</em>
+  </div>
+</section>
+
+
+<!-- ===== RÉVISION GÉNÉRALE ===== -->
+<section id="revision" class="mb-14">
+  <h2 class="section-title">📝 Révision générale</h2>
+
+  <div class="grid sm:grid-cols-2 gap-6 mb-6">
+    <div class="theory-card">
+      <h3 class="theory-h3">Opérateurs importants</h3>
+      <div class="space-y-1 text-sm font-mono">
+        <div class="flex justify-between py-1 border-b border-gray-100 dark:border-gray-700"><span>div</span><span class="text-gray-500">Division entière</span></div>
+        <div class="flex justify-between py-1 border-b border-gray-100 dark:border-gray-700"><span>mod</span><span class="text-gray-500">Reste de division</span></div>
+        <div class="flex justify-between py-1 border-b border-gray-100 dark:border-gray-700"><span>ET / OU / NON</span><span class="text-gray-500">Opérateurs logiques</span></div>
+        <div class="flex justify-between py-1 border-b border-gray-100 dark:border-gray-700"><span>←</span><span class="text-gray-500">Affectation</span></div>
+        <div class="flex justify-between py-1"><span>= ≠ &lt; &gt; ≤ ≥</span><span class="text-gray-500">Comparaison</span></div>
+      </div>
+    </div>
+    <div class="theory-card">
+      <h3 class="theory-h3">Formules à mémoriser</h3>
+      <div class="space-y-2 text-sm">
+        <div class="bg-gray-50 dark:bg-gray-800 rounded p-2 font-mono">Périmètre cercle = 2 × PI × r</div>
+        <div class="bg-gray-50 dark:bg-gray-800 rounded p-2 font-mono">centaines = n div 100</div>
+        <div class="bg-gray-50 dark:bg-gray-800 rounded p-2 font-mono">dizaines = (n mod 100) div 10</div>
+        <div class="bg-gray-50 dark:bg-gray-800 rounded p-2 font-mono">unités = n mod 10</div>
+        <div class="bg-gray-50 dark:bg-gray-800 rounded p-2 font-mono">heures = t div 3600</div>
+        <div class="bg-gray-50 dark:bg-gray-800 rounded p-2 font-mono">TTC = HT × (1 + TVA)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="theory-card mb-6">
+    <h3 class="theory-h3">Erreurs fréquentes à l'examen</h3>
+    <ul class="list-disc list-inside text-sm text-gray-700 dark:text-gray-300 space-y-2">
+      <li>Confondre <code>Ecrire("A")</code> (affiche le texte A) et <code>Ecrire(A)</code> (affiche la valeur de A)</li>
+      <li>Utiliser <code>A ← B</code> puis <code>B ← A</code> pour permuter — perte de la valeur originale de A</li>
+      <li>Oublier la variable temporaire lors d'une permutation</li>
+      <li>Commencer un identificateur par un chiffre</li>
+      <li>Utiliser des espaces ou caractères spéciaux dans un identificateur</li>
+      <li>Confondre division réelle <code>/</code> et division entière <code>div</code></li>
+      <li>Oublier que <code>NON(Vrai) = Faux</code></li>
+    </ul>
+  </div>
+
+  <div class="theory-card">
+    <h3 class="theory-h3">Méthodologie de rédaction d'un algorithme</h3>
+    <ol class="list-decimal list-inside text-sm text-gray-700 dark:text-gray-300 space-y-2">
+      <li>Identifier les <strong>données d'entrée</strong> (ce qu'on lit avec <code>Lire</code>)</li>
+      <li>Identifier les <strong>données de sortie</strong> (ce qu'on affiche avec <code>Ecrire</code>)</li>
+      <li>Identifier les <strong>variables intermédiaires</strong> nécessaires au calcul</li>
+      <li>Choisir le bon <strong>type</strong> pour chaque variable (entier, réel, chaîne, booléen)</li>
+      <li>Écrire les <strong>instructions</strong> dans le bon ordre</li>
+      <li>Vérifier en simulant manuellement avec des valeurs test</li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== GLOSSAIRE ===== -->
+<section id="glossaire" class="mb-14">
+  <h2 class="section-title">📖 Glossaire</h2>
+  <div class="grid sm:grid-cols-2 gap-3">
+    <div class="theory-card"><h4 class="font-semibold text-navy-500 dark:text-gold-400 mb-1">Algorithme</h4><p class="text-sm text-gray-600 dark:text-gray-400">Suite finie d'instructions permettant de résoudre un problème.</p></div>
+    <div class="theory-card"><h4 class="font-semibold text-navy-500 dark:text-gold-400 mb-1">Variable</h4><p class="text-sm text-gray-600 dark:text-gray-400">Espace mémoire nommé dont la valeur peut changer pendant l'exécution.</p></div>
+    <div class="theory-card"><h4 class="font-semibold text-navy-500 dark:text-gold-400 mb-1">Constante</h4><p class="text-sm text-gray-600 dark:text-gray-400">Valeur fixe qui ne change pas pendant tout l'algorithme (ex: PI).</p></div>
+    <div class="theory-card"><h4 class="font-semibold text-navy-500 dark:text-gold-400 mb-1">Affectation (←)</h4><p class="text-sm text-gray-600 dark:text-gray-400">Opération qui assigne une valeur à une variable. En C : <code>=</code></p></div>
+    <div class="theory-card"><h4 class="font-semibold text-navy-500 dark:text-gold-400 mb-1">div</h4><p class="text-sm text-gray-600 dark:text-gray-400">Division entière : ne garde que le quotient. Ex: 7 div 2 = 3. En C : <code>/</code> entre entiers.</p></div>
+    <div class="theory-card"><h4 class="font-semibold text-navy-500 dark:text-gold-400 mb-1">mod</h4><p class="text-sm text-gray-600 dark:text-gray-400">Modulo : reste de la division entière. Ex: 7 mod 2 = 1. En C : <code>%</code></p></div>
+    <div class="theory-card"><h4 class="font-semibold text-navy-500 dark:text-gold-400 mb-1">Lire()</h4><p class="text-sm text-gray-600 dark:text-gray-400">Instruction qui lit une valeur saisie par l'utilisateur. En C : <code>scanf()</code></p></div>
+    <div class="theory-card"><h4 class="font-semibold text-navy-500 dark:text-gold-400 mb-1">Ecrire()</h4><p class="text-sm text-gray-600 dark:text-gray-400">Instruction qui affiche une valeur à l'écran. En C : <code>printf()</code></p></div>
+    <div class="theory-card"><h4 class="font-semibold text-navy-500 dark:text-gold-400 mb-1">Pseudocode</h4><p class="text-sm text-gray-600 dark:text-gray-400">Langage intermédiaire entre le français naturel et un langage de programmation.</p></div>
+    <div class="theory-card"><h4 class="font-semibold text-navy-500 dark:text-gold-400 mb-1">Dry Run</h4><p class="text-sm text-gray-600 dark:text-gray-400">Simulation manuelle d'un algorithme sur papier pour vérifier son comportement.</p></div>
+  </div>
+</section>
+
+<!-- ===== PDF VIEWER ===== -->
+<section id="pdf-viewer" class="mb-14">
+  <h2 class="section-title">📄 Document original – PDF Viewer</h2>
+  <div class="flex flex-wrap gap-3 mb-4">
+    <a href="assets/correction-td1.pdf" target="_blank" class="flex items-center gap-2 px-4 py-2 rounded-lg bg-navy-500 text-white text-sm hover:bg-navy-600 transition-colors">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      Ouvrir dans un onglet
+    </a>
+    <a href="assets/correction-td1.pdf" download class="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414A1 1 0 0119 9.414V19a2 2 0 01-2 2z"/></svg>
+      Télécharger le PDF
+    </a>
+  </div>
+  <div class="rounded-xl overflow-hidden border border-gray-200 dark:border-gray-700 shadow-lg bg-gray-100 dark:bg-gray-800">
+    <iframe src="assets/correction-td1.pdf" class="w-full" style="height:80vh;" title="Correction TD1 Algorithmique"></iframe>
+  </div>
+</section>
+
+<!-- NAVIGATION PRÉCÉDENT / SUIVANT -->
+<div class="flex justify-between items-center mt-10 pt-6 border-t border-gray-200 dark:border-gray-800">
+  <button onclick="scrollToTop()" class="flex items-center gap-2 px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-600 text-sm hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+    ↑ Retour en haut
+  </button>
+  <p class="text-xs text-gray-400">Ayoub Aguezar – IAG S5 – 2026/2027</p>
+</div>
+
+</main>
+</div>
+
+<!-- SEARCH RESULTS DROPDOWN -->
+<div id="search-results" class="hidden fixed top-14 right-4 w-72 bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl shadow-xl z-50 max-h-80 overflow-y-auto"></div>
+
+<!-- BACK TO TOP -->
+<button id="back-top" onclick="scrollToTop()" class="hidden fixed bottom-6 right-6 w-10 h-10 rounded-full bg-navy-500 text-white shadow-lg flex items-center justify-center hover:bg-navy-600 transition-all z-40">
+  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+</button>
+
+<script src="app.js"></script>
+</body>
+</html>
