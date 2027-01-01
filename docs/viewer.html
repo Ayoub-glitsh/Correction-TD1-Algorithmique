@@ -11,34 +11,30 @@
     header{background:#161b22;border-bottom:1px solid #30363d;padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;flex-shrink:0}
     .brand h1{font-size:.95rem;font-weight:700;color:#f0f6fc}
     .brand p{font-size:.7rem;color:#8b949e;margin-top:2px}
-    .actions{display:flex;gap:.5rem;flex-wrap:wrap}
+    .actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
     .btn{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .8rem;border-radius:6px;font-size:.75rem;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:opacity .15s;background:none}
     .btn:hover{opacity:.8}
     .btn-green{background:#238636;border-color:#2ea043;color:#fff}
     .btn-dark{background:#21262d;border-color:#30363d;color:#c9d1d9}
     .btn-blue{background:#1f6feb;border-color:#1f6feb;color:#fff}
 
-    .toolbar{background:#161b22;border-bottom:1px solid #30363d;padding:.4rem 1.5rem;display:flex;align-items:center;gap:.75rem;flex-shrink:0;flex-wrap:wrap}
-    .toolbar button{background:#21262d;border:1px solid #30363d;color:#c9d1d9;padding:.25rem .65rem;border-radius:5px;font-size:.75rem;cursor:pointer;transition:background .15s}
-    .toolbar button:hover{background:#30363d}
-    #zoom-display{font-size:.75rem;color:#8b949e;min-width:55px;text-align:center}
-    #page-info{font-size:.75rem;color:#8b949e;margin-left:auto}
-
     #progress{height:2px;background:#238636;width:0%;transition:width .1s;flex-shrink:0}
 
-    #viewer{flex:1;overflow-y:auto;overflow-x:hidden;background:#010409;display:flex;flex-direction:column;align-items:center;padding:1.5rem .75rem;gap:1.25rem}
+    .toolbar{background:#161b22;border-bottom:1px solid #30363d;padding:.4rem 1.5rem;display:flex;align-items:center;gap:.75rem;flex-shrink:0;flex-wrap:wrap}
+    .toolbar button{background:#21262d;border:1px solid #30363d;color:#c9d1d9;padding:.25rem .65rem;border-radius:5px;font-size:.75rem;cursor:pointer}
+    .toolbar button:hover{background:#30363d}
+    #zoom-val{font-size:.75rem;color:#8b949e;min-width:42px;text-align:center}
+    #page-info{margin-left:auto;font-size:.75rem;color:#8b949e}
+
+    #viewer{flex:1;overflow-y:auto;overflow-x:hidden;background:#010409;display:flex;flex-direction:column;align-items:center;padding:1.5rem .75rem;gap:1rem}
     #viewer::-webkit-scrollbar{width:6px}
     #viewer::-webkit-scrollbar-track{background:#010409}
     #viewer::-webkit-scrollbar-thumb{background:#30363d;border-radius:3px}
     #viewer::-webkit-scrollbar-thumb:hover{background:#238636}
 
-    .page-wrap{position:relative;box-shadow:0 2px 16px rgba(0,0,0,.7);border-radius:3px;overflow:hidden;background:#fff;max-width:100%}
-    .page-wrap canvas{display:block;max-width:100%;height:auto}
-    .page-num{position:absolute;bottom:5px;right:7px;background:rgba(0,0,0,.55);color:#fff;font-size:.6rem;padding:1px 6px;border-radius:3px;pointer-events:none}
-
-    #loading{display:flex;flex-direction:column;align-items:center;gap:1rem;padding:4rem;color:#8b949e}
-    .spin{width:36px;height:36px;border:3px solid #30363d;border-top-color:#238636;border-radius:50%;animation:spin .7s linear infinite}
-    @keyframes spin{to{transform:rotate(360deg)}}
+    .page{position:relative;box-shadow:0 2px 20px rgba(0,0,0,.8);border-radius:3px;overflow:hidden;background:#fff;transition:width .2s}
+    .page img{display:block;width:100%;height:auto}
+    .page-lbl{position:absolute;bottom:5px;right:7px;background:rgba(0,0,0,.55);color:#fff;font-size:.6rem;padding:1px 6px;border-radius:3px;pointer-events:none}
 
     footer{background:#161b22;border-top:1px solid #30363d;padding:.5rem 1.5rem;display:flex;align-items:center;justify-content:space-between;font-size:.7rem;color:#8b949e;flex-shrink:0;flex-wrap:wrap;gap:.5rem}
     footer a{color:#58a6ff;text-decoration:none}
@@ -54,153 +50,85 @@
   </div>
   <div class="actions">
     <button class="btn btn-dark" onclick="zoomOut()">🔍 −</button>
-    <span id="zoom-display" style="font-size:.75rem;color:#8b949e;padding:.35rem .4rem">100%</span>
+    <span id="zoom-val">100%</span>
     <button class="btn btn-dark" onclick="zoomIn()">🔍 +</button>
     <button class="btn btn-dark" onclick="fitWidth()">↔ Fit</button>
     <a href="../Correction_TD1_Algorithmique_Ayoub_Aguezar_2026-2027.pdf" download class="btn btn-green">⬇ Télécharger</a>
     <a href="../site/index.html" class="btn btn-blue">📚 Documentation</a>
-    <a href="https://github.com/Ayoub-glitsh/Correction-TD1-Algorithmique" class="btn btn-dark" target="_blank">⭐ GitHub</a>
+    <a href="https://github.com/Ayoub-glitsh/Correction-TD1-Algorithmique" target="_blank" class="btn btn-dark">⭐ GitHub</a>
   </div>
 </header>
 
 <div id="progress"></div>
 
 <div class="toolbar">
-  <span id="page-info">Chargement…</span>
+  <span id="page-info">23 pages</span>
 </div>
 
-<div id="viewer">
-  <div id="loading">
-    <div class="spin"></div>
-    <span>Chargement du document…</span>
-  </div>
-</div>
+<div id="viewer" onscroll="onScroll()"></div>
 
 <footer>
-  <span>Module : Initiation à l'algorithmique et à la programmation en C &nbsp;·&nbsp; Prof. Mohamed Aghroud</span>
-  <span>Rendu avec <a href="https://mozilla.github.io/pdf.js/" target="_blank">PDF.js</a> &nbsp;·&nbsp; <a href="https://github.com/Ayoub-glitsh/Correction-TD1-Algorithmique" target="_blank">Voir le repo</a></span>
+  <span>Initiation à l'algorithmique et à la programmation en C &nbsp;·&nbsp; Prof. Mohamed Aghroud</span>
+  <span><a href="https://github.com/Ayoub-glitsh/Correction-TD1-Algorithmique" target="_blank">Voir le repo</a></span>
 </footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-  pdfjsLib.GlobalWorkerOptions.workerSrc =
-    'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  const TOTAL  = 23;
+  const viewer = document.getElementById('viewer');
+  const zoomEl = document.getElementById('zoom-val');
+  const pgInfo = document.getElementById('page-info');
+  const bar    = document.getElementById('progress');
 
-  const PDF_SRC  = '../Correction_TD1_Algorithmique_Ayoub_Aguezar_2026-2027.pdf';
-  const viewer   = document.getElementById('viewer');
-  const progress = document.getElementById('progress');
-  const pageInfo = document.getElementById('page-info');
-  const zoomDisp = document.getElementById('zoom-display');
-  const loading  = document.getElementById('loading');
+  // Default width as % of viewer
+  let widthPct = 85;
 
-  // MAX canvas dimension browsers support is ~16383px
-  // PDF pages are scanned images (~1500px tall at scale 1)
-  // Keep scale low enough to stay under limit
-  const MAX_CANVAS_PX = 14000;
-  let scale = 1.0;
-  let pages = [];
-  let pdfDoc = null;
+  // Build all pages
+  for (let i = 1; i <= TOTAL; i++) {
+    const num  = String(i).padStart(2, '0');
+    const wrap = document.createElement('div');
+    wrap.className = 'page';
+    wrap.id = 'pg' + i;
+    wrap.style.width = widthPct + '%';
 
-  pdfjsLib.getDocument(PDF_SRC).promise
-    .then(doc => {
-      pdfDoc = doc;
-      loading.remove();
-      // Auto-detect safe scale from first page
-      doc.getPage(1).then(p => {
-        const vp = p.getViewport({ scale: 1.0 });
-        const maxScale = Math.floor((MAX_CANVAS_PX / vp.height) * 10) / 10;
-        // Target ~900px wide on screen
-        const fitScale = Math.min((viewer.clientWidth - 32) / vp.width, maxScale, 1.5);
-        scale = Math.max(0.5, fitScale);
-        renderAll(doc);
-      });
-    })
-    .catch(err => {
-      loading.innerHTML =
-        `<p style="color:#f85149;text-align:center;max-width:400px">
-          ❌ Impossible de charger le PDF.<br><br>
-          <strong>${err.message}</strong><br><br>
-          <small>Lancez un serveur local :<br>
-          <code>python3 -m http.server 8080</code><br>
-          → <a href="http://localhost:8080/docs/viewer.html" style="color:#58a6ff">
-          localhost:8080/docs/viewer.html</a></small>
-        </p>`;
-    });
-
-  async function renderAll(doc) {
-    pages = [];
-    for (let n = 1; n <= doc.numPages; n++) {
-      const pdfPage = await doc.getPage(n);
-      appendPage(pdfPage, n, doc.numPages);
-    }
-    setupScroll();
-  }
-
-  async function appendPage(pdfPage, n, total) {
-    const viewport = pdfPage.getViewport({ scale });
-
-    const wrap   = document.createElement('div');
-    wrap.className = 'page-wrap';
-    wrap.id = 'p' + n;
-
-    const canvas = document.createElement('canvas');
-    // Clamp canvas size to browser max
-    const ratio  = window.devicePixelRatio || 1;
-    canvas.width  = Math.min(viewport.width  * ratio, MAX_CANVAS_PX);
-    canvas.height = Math.min(viewport.height * ratio, MAX_CANVAS_PX);
-    canvas.style.width  = viewport.width  + 'px';
-    canvas.style.height = viewport.height + 'px';
-
-    const ctx = canvas.getContext('2d');
-    ctx.scale(
-      canvas.width  / viewport.width,
-      canvas.height / viewport.height
-    );
+    const img = document.createElement('img');
+    img.src   = 'pages/page-' + num + '.png';
+    img.alt   = 'Page ' + i;
+    img.loading = 'lazy';
 
     const lbl = document.createElement('div');
-    lbl.className   = 'page-num';
-    lbl.textContent = `${n} / ${total}`;
+    lbl.className   = 'page-lbl';
+    lbl.textContent = i + ' / ' + TOTAL;
 
-    wrap.appendChild(canvas);
+    wrap.appendChild(img);
     wrap.appendChild(lbl);
     viewer.appendChild(wrap);
-    pages.push({ pdfPage, canvas, wrap, viewport });
-
-    await pdfPage.render({ canvasContext: ctx, viewport }).promise;
-    pageInfo.textContent = `${n} / ${total} pages`;
-    zoomDisp.textContent = Math.round(scale * 100) + '%';
   }
 
-  /* ---- ZOOM ---- */
-  async function rerender() {
-    // Clear existing pages
-    pages.forEach(({ wrap }) => wrap.remove());
-    pages = [];
-    for (let n = 1; n <= pdfDoc.numPages; n++) {
-      const p = await pdfDoc.getPage(n);
-      await appendPage(p, n, pdfDoc.numPages);
-    }
+  // Zoom
+  function setZoom(pct) {
+    widthPct = Math.min(Math.max(pct, 30), 150);
+    document.querySelectorAll('.page').forEach(p => p.style.width = widthPct + '%');
+    zoomEl.textContent = Math.round(widthPct) + '%';
   }
-  function zoomIn()  { if (scale < 2.5) { scale = +(scale + 0.2).toFixed(1); rerender(); } }
-  function zoomOut() { if (scale > 0.3) { scale = +(scale - 0.2).toFixed(1); rerender(); } }
-  function fitWidth() {
-    if (!pdfDoc) return;
-    pdfDoc.getPage(1).then(p => {
-      const vp = p.getViewport({ scale: 1 });
-      const avail = viewer.clientWidth - 32;
-      scale = Math.min(+(avail / vp.width).toFixed(2), 2.5);
-      rerender();
+  function zoomIn()   { setZoom(widthPct + 10); }
+  function zoomOut()  { setZoom(widthPct - 10); }
+  function fitWidth() { setZoom(98); }
+
+  // Scroll progress + current page
+  function onScroll() {
+    const { scrollTop, scrollHeight, clientHeight } = viewer;
+    const pct = scrollHeight > clientHeight
+      ? (scrollTop / (scrollHeight - clientHeight)) * 100 : 0;
+    bar.style.width = pct + '%';
+
+    // Find visible page
+    const pages = document.querySelectorAll('.page');
+    let current = 1;
+    pages.forEach((p, idx) => {
+      const rect = p.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.5) current = idx + 1;
     });
-  }
-
-  /* ---- SCROLL PROGRESS ---- */
-  function setupScroll() {
-    viewer.addEventListener('scroll', () => {
-      const { scrollTop, scrollHeight, clientHeight } = viewer;
-      const pct = scrollHeight > clientHeight
-        ? (scrollTop / (scrollHeight - clientHeight)) * 100 : 0;
-      progress.style.width = pct + '%';
-    });
+    pgInfo.textContent = `Page ${current} / ${TOTAL}`;
   }
 </script>
 </body>
