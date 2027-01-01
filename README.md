@@ -103,11 +103,26 @@ Correction-TD1-Algorithmique/
 
 ## Technologies utilisées
 
-- **HTML5** pur (aucun framework)
-- **CSS** personnalisé + **Tailwind CSS** via CDN
-- **JavaScript** vanilla
-- **PDF.js** pour la visionneuse PDF
-- Police **Inter** + **JetBrains Mono**
+<p align="center">
+  <img src="https://cdn.simpleicons.org/html5/E34F26" width="70" height="70" alt="HTML5"/>
+  <img src="https://cdn.simpleicons.org/css3/1572B6" width="70" height="70" alt="CSS3"/>
+  <img src="https://cdn.simpleicons.org/tailwindcss/06B6D4" width="70" height="70" alt="Tailwind CSS"/>
+  <img src="https://cdn.simpleicons.org/javascript/F7DF1E" width="70" height="70" alt="JavaScript"/>
+  <img src="https://cdn.simpleicons.org/adobeacrobatreader/EC1C24" width="70" height="70" alt="PDF.js"/>
+  <img src="https://cdn.simpleicons.org/git/F05032" width="70" height="70" alt="Git"/>
+  <img src="https://cdn.simpleicons.org/github/24292F" width="70" height="70" alt="GitHub"/>
+  <img src="https://cdn.simpleicons.org/githubpages/24292F" width="70" height="70" alt="GitHub Pages"/>
+</p>
+
+| Technologie | Rôle |
+|-------------|------|
+| **HTML5** | Structure de la page et des exercices |
+| **CSS3** | Styles personnalisés (thème dark/light, tableaux) |
+| **Tailwind CSS** | Utilitaires CSS via CDN |
+| **JavaScript** | Navigation, dark mode, recherche, progression |
+| **PDF.js** | Visionneuse PDF scrollable dans `docs/viewer.html` |
+| **Git / GitHub** | Versionnage et hébergement du code |
+| **GitHub Pages** | Déploiement du site et du lecteur PDF |
 
 ---
 
