@@ -32,6 +32,14 @@
 ![UMI](https://img.shields.io/badge/Université-Moulay%20Ismail-238636?style=flat-square)
 ![Statut](https://img.shields.io/badge/Statut-Complet-brightgreen?style=flat-square)
 
+
+
+<p align="center">
+  <img src="images/mon-image.png" width="700" alt="Illustration du projet"/>
+</p>
+
+
+
 **Université Moulay Ismail** | Faculté d'Économie et de Gestion – Errachidia  
 **Filière :** Licence d'Excellence IAG – Semestre 5  
 **Module :** Initiation à l'algorithmique et à la programmation en C  
