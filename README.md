@@ -1,5 +1,23 @@
 
 
+<p align="center">
+  <img src="https://cdn.simpleicons.org/html5/E34F26" width="40" height="40" alt="HTML5"/>
+  &nbsp;&nbsp;
+  <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" width="40" height="40" alt="CSS3"/>
+  &nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/javascript/F7DF1E" width="40" height="40" alt="JavaScript"/>
+  &nbsp;&nbsp;
+  <img src="https://img.icons8.com/color/48/pdf.png" width="40" height="40" alt="PDF"/>
+  &nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/git/F05032" width="40" height="40" alt="Git"/>
+  &nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/github/FFFFFF" width="40" height="40" alt="GitHub"/>
+  &nbsp;&nbsp;
+  <img src="https://cdn.simpleicons.org/githubpages/FFFFFF" width="40" height="40" alt="GitHub Pages"/>
+</p>
+
+
+
 <h1 align="center">
   <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&pause=1000&color=3B82F6&center=true&vCenter=true&width=800&lines=TD1+Algorithmique+%E2%80%93+Correction+compl%C3%A8te" alt="TD1 Algorithmique – Correction complète" />
 </h1>
@@ -57,10 +75,10 @@ Le lecteur intégré propose :
 | HTML5 | <img src="https://cdn.simpleicons.org/html5/E34F26" width="32" height="32" alt="HTML5"/> | Structure de la page |
 | CSS3 | <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" width="32" height="32" alt="CSS3"/> | Mise en page et styles |
 | JavaScript | <img src="https://cdn.simpleicons.org/javascript/F7DF1E" width="32" height="32" alt="JavaScript"/> | Logique du viewer |
-| PDF.js | <img src="https://cdn.simpleicons.org/adobeacrobatreader/EC1C24" width="32" height="32" alt="PDF.js"/> | Rendu et affichage du PDF |
+| PDF.js | <img src="https://img.icons8.com/color/48/pdf.png" width="33" height="33" alt="PDF"/> | Rendu et affichage du PDF |
 | Git | <img src="https://cdn.simpleicons.org/git/F05032" width="32" height="32" alt="Git"/> | Versionnage |
 | GitHub | <img src="https://cdn.simpleicons.org/github/24292F" width="32" height="32" alt="GitHub"/> | Hébergement du code |
-| GitHub Pages | <img src="https://cdn.simpleicons.org/githubpages/24292F" width="32" height="32" alt="GitHub Pages"/> | Déploiement en ligne |
+| GitHub Pages | <img src="https://cdn.simpleicons.org/githubpages/FFFFFF" width="40" height="40" alt="GitHub Pages"/> | Déploiement en ligne |
 
 ---
 
