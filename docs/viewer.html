@@ -14,12 +14,10 @@
       display: flex;
       flex-direction: column;
     }
-
-    /* HEADER */
     header {
       background: #161b22;
       border-bottom: 1px solid #30363d;
-      padding: .65rem 1.5rem;
+      padding: .6rem 1.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -29,53 +27,24 @@
     }
     .brand h1 { font-size: .9rem; font-weight: 700; color: #f0f6fc; }
     .brand p  { font-size: .68rem; color: #8b949e; margin-top: 2px; }
-
-    .actions { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+    .actions  { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
     .btn {
       display: inline-flex; align-items: center; gap: .3rem;
       padding: .3rem .75rem; border-radius: 6px; font-size: .75rem;
       font-weight: 600; text-decoration: none; cursor: pointer;
-      border: 1px solid transparent; background: none;
-      transition: opacity .15s;
+      border: 1px solid transparent; background: none; transition: opacity .15s;
     }
     .btn:hover { opacity: .8; }
-    .btn-green  { background: #238636; border-color: #2ea043; color: #fff; }
-    .btn-dark   { background: #21262d; border-color: #30363d; color: #c9d1d9; }
-    .btn-blue   { background: #1f6feb; border-color: #1f6feb; color: #fff; }
+    .btn-green { background: #238636; border-color: #2ea043; color: #fff; }
+    .btn-dark  { background: #21262d; border-color: #30363d; color: #c9d1d9; }
+    .btn-blue  { background: #1f6feb; border-color: #1f6feb; color: #fff; }
 
-    /* PROGRESS */
-    #progress {
-      height: 2px;
-      background: #238636;
-      width: 0%;
-      flex-shrink: 0;
-      transition: width .05s;
-    }
-
-    /* IFRAME — prend tout l'espace restant */
     iframe {
       flex: 1;
       width: 100%;
       border: none;
       display: block;
     }
-
-    /* FOOTER */
-    footer {
-      background: #161b22;
-      border-top: 1px solid #30363d;
-      padding: .4rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: .68rem;
-      color: #8b949e;
-      flex-shrink: 0;
-      flex-wrap: wrap;
-      gap: .5rem;
-    }
-    footer a { color: #58a6ff; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -92,18 +61,18 @@
     </div>
   </header>
 
-  <div id="progress"></div>
+  <!-- PDF.js viewer local — fonctionne sur GitHub Pages -->
+  <iframe id="pdfframe" title="Correction TD1 Algorithmique"></iframe>
 
-  <iframe
-    src="Correction_TD1_Algorithmique_Ayoub_Aguezar_2026-2027.pdf"
-    title="Correction TD1 Algorithmique"
-    allowfullscreen
-  ></iframe>
-
-  <footer>
-    <span>Initiation à l'algorithmique et à la programmation en C &nbsp;·&nbsp; Prof. Mohamed Aghroud</span>
-    <span><a href="https://github.com/Ayoub-glitsh/Correction-TD1-Algorithmique" target="_blank">Voir le repo</a></span>
-  </footer>
+  <script>
+    // Construit le chemin absolu du PDF peu importe le sous-dossier de déploiement
+    const pdfPath = new URL(
+      'Correction_TD1_Algorithmique_Ayoub_Aguezar_2026-2027.pdf',
+      window.location.href
+    ).href;
+    const viewerUrl = 'pdfjs/web/viewer.html?file=' + encodeURIComponent(pdfPath);
+    document.getElementById('pdfframe').src = viewerUrl;
+  </script>
 
 </body>
 </html>
