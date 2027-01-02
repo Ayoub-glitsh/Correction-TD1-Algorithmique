@@ -35,7 +35,7 @@
 
 
 <p align="center">
-  <img src="images/mon-image.png" width="700" alt="Illustration du projet"/>
+  <img src="assets/mon-image.png" alt="Illustration du projet"/>
 </p>
 
 
