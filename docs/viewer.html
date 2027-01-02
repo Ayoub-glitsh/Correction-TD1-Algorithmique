@@ -5,131 +5,105 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Correction TD1 Algorithmique – PDF Viewer</title>
   <style>
-    *{margin:0;padding:0;box-sizing:border-box}
-    body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e6edf3;height:100vh;display:flex;flex-direction:column}
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; overflow: hidden; }
+    body {
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      display: flex;
+      flex-direction: column;
+    }
 
-    header{background:#161b22;border-bottom:1px solid #30363d;padding:.75rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;flex-shrink:0}
-    .brand h1{font-size:.95rem;font-weight:700;color:#f0f6fc}
-    .brand p{font-size:.7rem;color:#8b949e;margin-top:2px}
-    .actions{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
-    .btn{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .8rem;border-radius:6px;font-size:.75rem;font-weight:600;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:opacity .15s;background:none}
-    .btn:hover{opacity:.8}
-    .btn-green{background:#238636;border-color:#2ea043;color:#fff}
-    .btn-dark{background:#21262d;border-color:#30363d;color:#c9d1d9}
-    .btn-blue{background:#1f6feb;border-color:#1f6feb;color:#fff}
+    /* HEADER */
+    header {
+      background: #161b22;
+      border-bottom: 1px solid #30363d;
+      padding: .65rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+    .brand h1 { font-size: .9rem; font-weight: 700; color: #f0f6fc; }
+    .brand p  { font-size: .68rem; color: #8b949e; margin-top: 2px; }
 
-    #progress{height:2px;background:#238636;width:0%;transition:width .1s;flex-shrink:0}
+    .actions { display: flex; gap: .5rem; align-items: center; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; gap: .3rem;
+      padding: .3rem .75rem; border-radius: 6px; font-size: .75rem;
+      font-weight: 600; text-decoration: none; cursor: pointer;
+      border: 1px solid transparent; background: none;
+      transition: opacity .15s;
+    }
+    .btn:hover { opacity: .8; }
+    .btn-green  { background: #238636; border-color: #2ea043; color: #fff; }
+    .btn-dark   { background: #21262d; border-color: #30363d; color: #c9d1d9; }
+    .btn-blue   { background: #1f6feb; border-color: #1f6feb; color: #fff; }
 
-    .toolbar{background:#161b22;border-bottom:1px solid #30363d;padding:.4rem 1.5rem;display:flex;align-items:center;gap:.75rem;flex-shrink:0;flex-wrap:wrap}
-    .toolbar button{background:#21262d;border:1px solid #30363d;color:#c9d1d9;padding:.25rem .65rem;border-radius:5px;font-size:.75rem;cursor:pointer}
-    .toolbar button:hover{background:#30363d}
-    #zoom-val{font-size:.75rem;color:#8b949e;min-width:42px;text-align:center}
-    #page-info{margin-left:auto;font-size:.75rem;color:#8b949e}
+    /* PROGRESS */
+    #progress {
+      height: 2px;
+      background: #238636;
+      width: 0%;
+      flex-shrink: 0;
+      transition: width .05s;
+    }
 
-    #viewer{flex:1;overflow-y:auto;overflow-x:hidden;background:#010409;display:flex;flex-direction:column;align-items:center;padding:1.5rem .75rem;gap:1rem}
-    #viewer::-webkit-scrollbar{width:6px}
-    #viewer::-webkit-scrollbar-track{background:#010409}
-    #viewer::-webkit-scrollbar-thumb{background:#30363d;border-radius:3px}
-    #viewer::-webkit-scrollbar-thumb:hover{background:#238636}
+    /* IFRAME — prend tout l'espace restant */
+    iframe {
+      flex: 1;
+      width: 100%;
+      border: none;
+      display: block;
+    }
 
-    .page{position:relative;box-shadow:0 2px 20px rgba(0,0,0,.8);border-radius:3px;overflow:hidden;background:#fff;transition:width .2s}
-    .page img{display:block;width:100%;height:auto}
-    .page-lbl{position:absolute;bottom:5px;right:7px;background:rgba(0,0,0,.55);color:#fff;font-size:.6rem;padding:1px 6px;border-radius:3px;pointer-events:none}
-
-    footer{background:#161b22;border-top:1px solid #30363d;padding:.5rem 1.5rem;display:flex;align-items:center;justify-content:space-between;font-size:.7rem;color:#8b949e;flex-shrink:0;flex-wrap:wrap;gap:.5rem}
-    footer a{color:#58a6ff;text-decoration:none}
-    footer a:hover{text-decoration:underline}
+    /* FOOTER */
+    footer {
+      background: #161b22;
+      border-top: 1px solid #30363d;
+      padding: .4rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .68rem;
+      color: #8b949e;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+    footer a { color: #58a6ff; text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="brand">
-    <h1>📄 Correction TD1 — Algorithmique &amp; Programmation en C</h1>
-    <p>Ayoub Aguezar &nbsp;·&nbsp; Université Moulay Ismail &nbsp;·&nbsp; IAG S5 &nbsp;·&nbsp; 2026/2027</p>
-  </div>
-  <div class="actions">
-    <button class="btn btn-dark" onclick="zoomOut()">🔍 −</button>
-    <span id="zoom-val">100%</span>
-    <button class="btn btn-dark" onclick="zoomIn()">🔍 +</button>
-    <button class="btn btn-dark" onclick="fitWidth()">↔ Fit</button>
-    <a href="../Correction_TD1_Algorithmique_Ayoub_Aguezar_2026-2027.pdf" download class="btn btn-green">⬇ Télécharger</a>
-    <a href="../site/index.html" class="btn btn-blue">📚 Documentation</a>
-    <a href="https://github.com/Ayoub-glitsh/Correction-TD1-Algorithmique" target="_blank" class="btn btn-dark">⭐ GitHub</a>
-  </div>
-</header>
+  <header>
+    <div class="brand">
+      <h1>📄 Correction TD1 — Algorithmique &amp; Programmation en C</h1>
+      <p>Ayoub Aguezar &nbsp;·&nbsp; Université Moulay Ismail &nbsp;·&nbsp; IAG S5 &nbsp;·&nbsp; 2026/2027</p>
+    </div>
+    <div class="actions">
+      <a href="correction-td1.pdf" download class="btn btn-green">⬇ Télécharger</a>
+      <a href="../site/index.html" class="btn btn-blue">📚 Documentation</a>
+      <a href="https://github.com/Ayoub-glitsh/Correction-TD1-Algorithmique" target="_blank" class="btn btn-dark">⭐ GitHub</a>
+    </div>
+  </header>
 
-<div id="progress"></div>
+  <div id="progress"></div>
 
-<div class="toolbar">
-  <span id="page-info">23 pages</span>
-</div>
+  <iframe
+    src="correction-td1.pdf"
+    title="Correction TD1 Algorithmique"
+    allowfullscreen
+  ></iframe>
 
-<div id="viewer" onscroll="onScroll()"></div>
+  <footer>
+    <span>Initiation à l'algorithmique et à la programmation en C &nbsp;·&nbsp; Prof. Mohamed Aghroud</span>
+    <span><a href="https://github.com/Ayoub-glitsh/Correction-TD1-Algorithmique" target="_blank">Voir le repo</a></span>
+  </footer>
 
-<footer>
-  <span>Initiation à l'algorithmique et à la programmation en C &nbsp;·&nbsp; Prof. Mohamed Aghroud</span>
-  <span><a href="https://github.com/Ayoub-glitsh/Correction-TD1-Algorithmique" target="_blank">Voir le repo</a></span>
-</footer>
-
-<script>
-  const TOTAL  = 23;
-  const viewer = document.getElementById('viewer');
-  const zoomEl = document.getElementById('zoom-val');
-  const pgInfo = document.getElementById('page-info');
-  const bar    = document.getElementById('progress');
-
-  // Default width as % of viewer
-  let widthPct = 85;
-
-  // Build all pages
-  for (let i = 1; i <= TOTAL; i++) {
-    const num  = String(i).padStart(2, '0');
-    const wrap = document.createElement('div');
-    wrap.className = 'page';
-    wrap.id = 'pg' + i;
-    wrap.style.width = widthPct + '%';
-
-    const img = document.createElement('img');
-    img.src   = 'pages/page-' + num + '.png';
-    img.alt   = 'Page ' + i;
-    img.loading = 'lazy';
-
-    const lbl = document.createElement('div');
-    lbl.className   = 'page-lbl';
-    lbl.textContent = i + ' / ' + TOTAL;
-
-    wrap.appendChild(img);
-    wrap.appendChild(lbl);
-    viewer.appendChild(wrap);
-  }
-
-  // Zoom
-  function setZoom(pct) {
-    widthPct = Math.min(Math.max(pct, 30), 150);
-    document.querySelectorAll('.page').forEach(p => p.style.width = widthPct + '%');
-    zoomEl.textContent = Math.round(widthPct) + '%';
-  }
-  function zoomIn()   { setZoom(widthPct + 10); }
-  function zoomOut()  { setZoom(widthPct - 10); }
-  function fitWidth() { setZoom(98); }
-
-  // Scroll progress + current page
-  function onScroll() {
-    const { scrollTop, scrollHeight, clientHeight } = viewer;
-    const pct = scrollHeight > clientHeight
-      ? (scrollTop / (scrollHeight - clientHeight)) * 100 : 0;
-    bar.style.width = pct + '%';
-
-    // Find visible page
-    const pages = document.querySelectorAll('.page');
-    let current = 1;
-    pages.forEach((p, idx) => {
-      const rect = p.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.5) current = idx + 1;
-    });
-    pgInfo.textContent = `Page ${current} / ${TOTAL}`;
-  }
-</script>
 </body>
 </html>
