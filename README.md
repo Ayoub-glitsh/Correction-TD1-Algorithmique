@@ -43,15 +43,15 @@ Le lecteur intégré propose :
 
 ## Technologies utilisées
 
-<p align="center">
-  <img src="https://cdn.simpleicons.org/html5/E34F26" width="70" height="70" alt="HTML5"/>
-  <img src="https://cdn.simpleicons.org/css3/1572B6" width="70" height="70" alt="CSS3"/>
-  <img src="https://cdn.simpleicons.org/javascript/F7DF1E" width="70" height="70" alt="JavaScript"/>
-  <img src="https://cdn.simpleicons.org/adobeacrobatreader/EC1C24" width="70" height="70" alt="PDF.js"/>
-  <img src="https://cdn.simpleicons.org/git/F05032" width="70" height="70" alt="Git"/>
-  <img src="https://cdn.simpleicons.org/github/24292F" width="70" height="70" alt="GitHub"/>
-  <img src="https://cdn.simpleicons.org/githubpages/24292F" width="70" height="70" alt="GitHub Pages"/>
-</p>
+| Technologie | Icône | Rôle |
+|-------------|:-----:|------|
+| HTML5 | <img src="https://cdn.simpleicons.org/html5/E34F26" width="32" height="32" alt="HTML5"/> | Structure de la page |
+| CSS3 | <img src="https://cdn.simpleicons.org/css3/1572B6" width="32" height="32" alt="CSS3"/> | Mise en page et styles |
+| JavaScript | <img src="https://cdn.simpleicons.org/javascript/F7DF1E" width="32" height="32" alt="JavaScript"/> | Logique du viewer |
+| PDF.js | <img src="https://cdn.simpleicons.org/adobeacrobatreader/EC1C24" width="32" height="32" alt="PDF.js"/> | Rendu et affichage du PDF |
+| Git | <img src="https://cdn.simpleicons.org/git/F05032" width="32" height="32" alt="Git"/> | Versionnage |
+| GitHub | <img src="https://cdn.simpleicons.org/github/24292F" width="32" height="32" alt="GitHub"/> | Hébergement du code |
+| GitHub Pages | <img src="https://cdn.simpleicons.org/githubpages/24292F" width="32" height="32" alt="GitHub Pages"/> | Déploiement en ligne |
 
 ---
 
