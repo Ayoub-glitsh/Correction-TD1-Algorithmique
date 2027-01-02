@@ -6,6 +6,7 @@
 
 
 
+
 # TD1 Algorithmique – Correction complète
 
 ![Algorithmique](https://img.shields.io/badge/Module-Algorithmique%20%26%20C-1e3a5f?style=flat-square)
@@ -54,7 +55,7 @@ Le lecteur intégré propose :
 | Technologie | Icône | Rôle |
 |-------------|:-----:|------|
 | HTML5 | <img src="https://cdn.simpleicons.org/html5/E34F26" width="32" height="32" alt="HTML5"/> | Structure de la page |
-| CSS3 | <img src="https://cdn.simpleicons.org/css3/1572B6" width="32" height="32" alt="CSS3"/> | Mise en page et styles |
+| CSS3 | <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/css3/css3-original.svg" width="32" height="32" alt="CSS3"/> | Mise en page et styles |
 | JavaScript | <img src="https://cdn.simpleicons.org/javascript/F7DF1E" width="32" height="32" alt="JavaScript"/> | Logique du viewer |
 | PDF.js | <img src="https://cdn.simpleicons.org/adobeacrobatreader/EC1C24" width="32" height="32" alt="PDF.js"/> | Rendu et affichage du PDF |
 | Git | <img src="https://cdn.simpleicons.org/git/F05032" width="32" height="32" alt="Git"/> | Versionnage |
