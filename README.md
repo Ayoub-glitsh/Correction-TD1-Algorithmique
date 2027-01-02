@@ -45,6 +45,10 @@
 **Module :** Initiation à l'algorithmique et à la programmation en C  
 **Professeur :** Mohamed Aghroud &nbsp;·&nbsp; **Étudiant :** Ayoub Aguezar &nbsp;·&nbsp; **Année :** 2026/2027
 
+<p align="center">
+  <img src="assets/c-animation.svg" alt="C code animation" width="100%"/>
+</p>
+
 ---
 
 ## 📄 Document original – Correction TD1

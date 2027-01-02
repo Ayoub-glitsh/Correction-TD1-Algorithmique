@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200">
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&amp;display=swap');
+
+      .bg { fill: #0d1117; }
+      .line-num { fill: #3d444d; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+      .kw   { fill: #ff7b72; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; }
+      .fn   { fill: #d2a8ff; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+      .str  { fill: #a5d6ff; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+      .num  { fill: #79c0ff; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+      .cmt  { fill: #8b949e; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-style: italic; }
+      .pun  { fill: #e6edf3; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+      .var  { fill: #ffa657; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+      .inc  { fill: #7ee787; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+
+      .cursor {
+        fill: #58a6ff;
+        animation: blink 1s step-end infinite;
+      }
+      @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+      .line1  { animation: fadein 0.3s 0.1s both; }
+      .line2  { animation: fadein 0.3s 0.4s both; }
+      .line3  { animation: fadein 0.3s 0.7s both; }
+      .line4  { animation: fadein 0.3s 1.0s both; }
+      .line5  { animation: fadein 0.3s 1.3s both; }
+      .line6  { animation: fadein 0.3s 1.6s both; }
+      .line7  { animation: fadein 0.3s 1.9s both; }
+      .line8  { animation: fadein 0.3s 2.2s both; }
+      .line9  { animation: fadein 0.3s 2.5s both; }
+      .line10 { animation: fadein 0.3s 2.8s both; }
+      .line11 { animation: fadein 0.3s 3.1s both; }
+
+      @keyframes fadein {
+        from { opacity: 0; transform: translateX(-6px); }
+        to   { opacity: 1; transform: translateX(0); }
+      }
+
+      .title-text {
+        fill: #58a6ff;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 11px;
+        animation: fadein 0.5s 0.0s both;
+      }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="200" rx="10" class="bg"/>
+
+  <!-- Top bar -->
+  <rect width="800" height="28" rx="10" fill="#161b22"/>
+  <rect y="18" width="800" height="10" fill="#161b22"/>
+  <circle cx="20" cy="14" r="5" fill="#ff5f56"/>
+  <circle cx="36" cy="14" r="5" fill="#ffbd2e"/>
+  <circle cx="52" cy="14" r="5" fill="#27c93f"/>
+  <text x="400" y="19" text-anchor="middle" class="title-text">correction_td1.c</text>
+
+  <!-- LINE 1 -->
+  <g class="line1">
+    <text x="16" y="48" class="line-num">1</text>
+    <text x="36" y="48" class="cmt">// Correction TD1 — Algorithmique &amp; Programmation en C</text>
+  </g>
+
+  <!-- LINE 2 -->
+  <g class="line2">
+    <text x="16" y="64" class="line-num">2</text>
+    <text x="36" y="64" class="cmt">// Ayoub Aguezar — Université Moulay Ismail — IAG S5 — 2026/2027</text>
+  </g>
+
+  <!-- LINE 3 -->
+  <g class="line3">
+    <text x="16" y="80" class="line-num">3</text>
+    <text x="36" y="80" class="inc">#include</text>
+    <text x="90" y="80" class="str"> &lt;stdio.h&gt;</text>
+  </g>
+
+  <!-- LINE 4 -->
+  <g class="line4">
+    <text x="16" y="96" class="line-num">4</text>
+    <text x="36" y="96" class="pun"> </text>
+  </g>
+
+  <!-- LINE 5 -->
+  <g class="line5">
+    <text x="16" y="112" class="line-num">5</text>
+    <text x="36" y="112" class="kw">int </text>
+    <text x="63" y="112" class="fn">main</text>
+    <text x="90" y="112" class="pun">() {</text>
+  </g>
+
+  <!-- LINE 6 -->
+  <g class="line6">
+    <text x="16" y="128" class="line-num">6</text>
+    <text x="36" y="128" class="pun">    </text>
+    <text x="60" y="128" class="kw">int </text>
+    <text x="87" y="128" class="var">a </text>
+    <text x="100" y="128" class="pun">= </text>
+    <text x="113" y="128" class="num">7</text>
+    <text x="120" y="128" class="pun">, </text>
+    <text x="133" y="128" class="var">b </text>
+    <text x="146" y="128" class="pun">= </text>
+    <text x="159" y="128" class="num">2</text>
+    <text x="166" y="128" class="pun">;</text>
+  </g>
+
+  <!-- LINE 7 -->
+  <g class="line7">
+    <text x="16" y="144" class="line-num">7</text>
+    <text x="36" y="144" class="pun">    </text>
+    <text x="60" y="144" class="fn">printf</text>
+    <text x="103" y="144" class="pun">(</text>
+    <text x="110" y="144" class="str">"a div b = %d\n"</text>
+    <text x="222" y="144" class="pun">, </text>
+    <text x="235" y="144" class="var">a</text>
+    <text x="242" y="144" class="pun"> / </text>
+    <text x="259" y="144" class="var">b</text>
+    <text x="266" y="144" class="pun">);</text>
+  </g>
+
+  <!-- LINE 8 -->
+  <g class="line8">
+    <text x="16" y="160" class="line-num">8</text>
+    <text x="36" y="160" class="pun">    </text>
+    <text x="60" y="160" class="fn">printf</text>
+    <text x="103" y="160" class="pun">(</text>
+    <text x="110" y="160" class="str">"a mod b = %d\n"</text>
+    <text x="222" y="160" class="pun">, </text>
+    <text x="235" y="160" class="var">a</text>
+    <text x="242" y="160" class="pun"> % </text>
+    <text x="259" y="160" class="var">b</text>
+    <text x="266" y="160" class="pun">);</text>
+  </g>
+
+  <!-- LINE 9 -->
+  <g class="line9">
+    <text x="16" y="176" class="line-num">9</text>
+    <text x="36" y="176" class="pun">    </text>
+    <text x="60" y="176" class="kw">return </text>
+    <text x="103" y="176" class="num">0</text>
+    <text x="110" y="176" class="pun">;</text>
+  </g>
+
+  <!-- LINE 10 -->
+  <g class="line10">
+    <text x="16" y="192" class="line-num">10</text>
+    <text x="36" y="192" class="pun">}</text>
+    <!-- blinking cursor -->
+    <rect x="43" y="180" width="7" height="14" rx="1" class="cursor"/>
+  </g>
+
+</svg>
